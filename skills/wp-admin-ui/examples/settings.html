@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WPUI Settings Page</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="../assets/wpui.css">
+</head>
+<body>
+<div class="demo-bar">
+	<strong data-fa="کیت رابط ادمین">WPUI Kit</strong>
+	<span class="demo-links"><a href="index.html" data-fa="اجزا">Components</a> · <a href="settings.html" data-fa="صفحه تنظیمات">Settings page</a> · <a href="table.html" data-fa="جدول داده">Data table</a></span>
+	<div class="demo-lang" role="group" aria-label="Language">
+		<button type="button" data-demo-lang="en" aria-pressed="true">English</button>
+		<button type="button" data-demo-lang="fa" aria-pressed="false">فارسی</button>
+	</div>
+</div>
+<div class="demo-shell">
+<nav class="demo-menu" aria-label="Admin menu">
+	<a href="index.html" data-fa="اجزا">Components</a>
+	<a href="settings.html" aria-current="page" data-fa="تنظیمات">Settings</a>
+	<a href="table.html" data-fa="جدول">Table</a>
+</nav>
+<main class="demo-main">
+<!--
+	In WordPress this is the callback of add_menu_page()/add_submenu_page().
+	The <form> posts to options.php and starts with settings_fields( 'smart_notify' ).
+	See references/php-integration.md for the PHP version of every field below.
+-->
+<div class="wpui">
+	<header class="wpui-header">
+		<h1 data-fa="تنظیمات اسمارت نوتیفای">Smart Notify Settings</h1>
+		<span class="wpui-badge wpui-badge--info">v1.2.0</span>
+	</header>
+
+	<div id="saved" class="wpui-notice wpui-notice--success" role="status" hidden>
+		<p data-fa="تنظیمات ذخیره شد.">Settings saved.</p>
+		<button type="button" class="wpui-notice__close" aria-label="Dismiss" data-fa-aria-label="بستن">×</button>
+	</div>
+
+	<form id="settings-form" action="options.php" method="post" novalidate>
+		<div class="wpui-tabs" data-wpui-tabs data-wpui-hash aria-label="Settings sections" data-fa-aria-label="بخش‌های تنظیمات">
+			<button type="button" class="wpui-tab" id="tab-general" aria-controls="general" data-fa="عمومی">General</button>
+			<button type="button" class="wpui-tab" id="tab-channels" aria-controls="channels" data-fa="کانال‌ها">Channels</button>
+			<button type="button" class="wpui-tab" id="tab-advanced" aria-controls="advanced" data-fa="پیشرفته">Advanced</button>
+		</div>
+
+		<!-- General -->
+		<div class="wpui-tabpanel" id="general">
+			<section class="wpui-card">
+				<div class="wpui-card__head"><h2 data-fa="پایه">Basics</h2></div>
+				<div class="wpui-card__body">
+					<div class="wpui-field wpui-field--row">
+						<label class="wpui-label" for="enabled" data-fa="فعال‌سازی افزونه">Enable plugin</label>
+						<div class="wpui-control">
+							<label class="wpui-switch-label">
+								<input type="checkbox" role="switch" class="wpui-switch" id="enabled" name="smart_notify[enabled]" value="1" checked>
+								<span data-fa="ارسال اعلان‌ها فعال است">Notifications are sent</span>
+							</label>
+						</div>
+					</div>
+					<div class="wpui-field wpui-field--row">
+						<label class="wpui-label" for="sender" data-fa="نام فرستنده">Sender name</label>
+						<div class="wpui-control">
+							<input class="wpui-input wpui-input--md" id="sender" name="smart_notify[sender]" value="My Shop" data-fa-placeholder="فروشگاه من" required aria-describedby="sender-help">
+							<p class="wpui-help" id="sender-help" data-fa="در ابتدای هر پیام نمایش داده می‌شود.">Shown at the start of every message.</p>
+						</div>
+					</div>
+					<div class="wpui-field wpui-field--row">
+						<label class="wpui-label" for="roles" data-fa="دریافت‌کنندگان">Recipients</label>
+						<div class="wpui-control">
+							<select class="wpui-multiselect" id="roles" name="smart_notify[roles][]" multiple data-actions data-placeholder="Choose roles…" data-fa-data-placeholder="نقش‌ها را انتخاب کنید…">
+								<option value="administrator" selected data-fa="مدیر کل">Administrator</option>
+								<option value="editor" data-fa="ویرایشگر">Editor</option>
+								<option value="author" data-fa="نویسنده">Author</option>
+								<option value="shop_manager" selected data-fa="مدیر فروشگاه">Shop manager</option>
+								<option value="customer" data-fa="مشتری">Customer</option>
+							</select>
+						</div>
+					</div>
+					<div class="wpui-field wpui-field--row">
+						<span class="wpui-label" id="freq-l" data-fa="تناوب گزارش">Report frequency</span>
+						<div class="wpui-control">
+							<div class="wpui-segmented" role="radiogroup" aria-labelledby="freq-l">
+								<input type="radio" name="smart_notify[freq]" id="fq-d" value="daily"><label for="fq-d" data-fa="روزانه">Daily</label>
+								<input type="radio" name="smart_notify[freq]" id="fq-w" value="weekly" checked><label for="fq-w" data-fa="هفتگی">Weekly</label>
+								<input type="radio" name="smart_notify[freq]" id="fq-m" value="monthly"><label for="fq-m" data-fa="ماهانه">Monthly</label>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<!-- Channels -->
+		<div class="wpui-tabpanel" id="channels" hidden>
+			<section class="wpui-card">
+				<div class="wpui-card__head"><h2 data-fa="کانال‌های ارسال">Delivery channels</h2></div>
+				<div class="wpui-card__body">
+					<div class="wpui-switch-row">
+						<label for="ch-email"><strong data-fa="ایمیل">Email</strong><span class="wpui-help" data-fa="از wp_mail() استفاده می‌کند.">Uses wp_mail().</span></label>
+						<input type="checkbox" role="switch" class="wpui-switch" id="ch-email" name="smart_notify[channels][]" value="email" checked>
+					</div>
+					<div class="wpui-switch-row">
+						<label for="ch-sms"><strong data-fa="پیامک">SMS</strong><span class="wpui-help" data-fa="نیازمند پنل پیامک.">Requires an SMS gateway.</span></label>
+						<input type="checkbox" role="switch" class="wpui-switch" id="ch-sms" name="smart_notify[channels][]" value="sms">
+					</div>
+					<div class="wpui-switch-row">
+						<label for="ch-tg"><strong data-fa="تلگرام">Telegram</strong><span class="wpui-help" data-fa="ارسال به یک کانال یا گروه.">Post to a channel or group.</span></label>
+						<input type="checkbox" role="switch" class="wpui-switch" id="ch-tg" name="smart_notify[channels][]" value="telegram">
+					</div>
+				</div>
+			</section>
+			<section class="wpui-card">
+				<div class="wpui-card__head"><h2 data-fa="پنل پیامک">SMS gateway</h2></div>
+				<div class="wpui-card__body">
+					<div class="wpui-field wpui-field--row">
+						<label class="wpui-label" for="gw" data-fa="سرویس‌دهنده">Provider</label>
+						<div class="wpui-control">
+							<select class="wpui-select wpui-input--md" id="gw" name="smart_notify[gateway]">
+								<option value="" data-fa="— انتخاب کنید —">— Select —</option>
+								<option value="kavenegar" data-fa="کاوه‌نگار">Kavenegar</option>
+								<option value="melipayamak" data-fa="ملی پیامک">Melipayamak</option>
+								<option value="twilio">Twilio</option>
+							</select>
+						</div>
+					</div>
+					<div class="wpui-field wpui-field--row">
+						<label class="wpui-label" for="apikey" data-fa="کلید API">API key</label>
+						<div class="wpui-control">
+							<input class="wpui-input wpui-input--md wpui-ltr" dir="ltr" id="apikey" type="password" name="smart_notify[api_key]" autocomplete="off" aria-describedby="apikey-help">
+							<p class="wpui-help" id="apikey-help" data-fa="در پایگاه داده ذخیره می‌شود؛ در صورت امکان از ثابت در wp-config.php استفاده کنید.">Stored in the database; prefer a constant in wp-config.php when possible.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<!-- Advanced -->
+		<div class="wpui-tabpanel" id="advanced" hidden>
+			<section class="wpui-card">
+				<div class="wpui-card__head"><h2 data-fa="پیشرفته">Advanced</h2></div>
+				<div class="wpui-card__body">
+					<div class="wpui-field wpui-field--row">
+						<label class="wpui-label" for="retries" data-fa="تعداد تلاش مجدد">Retry attempts</label>
+						<div class="wpui-control">
+							<div class="wpui-input-group" style="max-width:200px">
+								<input class="wpui-input" id="retries" type="number" min="0" max="10" name="smart_notify[retries]" value="3">
+								<span class="wpui-input-group__addon" data-fa="بار">times</span>
+							</div>
+						</div>
+					</div>
+					<div class="wpui-field wpui-field--row">
+						<label class="wpui-label" for="log" data-fa="سطح لاگ">Log level</label>
+						<div class="wpui-control">
+							<select class="wpui-select wpui-input--md" id="log" name="smart_notify[log_level]">
+								<option value="error" data-fa="فقط خطاها">Errors only</option>
+								<option value="info" selected data-fa="اطلاعات">Info</option>
+								<option value="debug" data-fa="اشکال‌زدایی">Debug</option>
+							</select>
+						</div>
+					</div>
+					<div class="wpui-field wpui-field--row">
+						<label class="wpui-label" for="uninstall" data-fa="حذف داده‌ها">Delete data</label>
+						<div class="wpui-control">
+							<label class="wpui-switch-label">
+								<input type="checkbox" role="switch" class="wpui-switch" id="uninstall" name="smart_notify[delete_on_uninstall]" value="1">
+								<span data-fa="هنگام حذف افزونه، تمام تنظیمات پاک شود">Remove all settings when the plugin is uninstalled</span>
+							</label>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div class="wpui-row">
+			<button type="submit" class="wpui-btn wpui-btn--primary"><span data-fa="ذخیره تغییرات">Save changes</span></button>
+			<button type="reset" class="wpui-btn wpui-btn--ghost"><span data-fa="بازنشانی">Reset</span></button>
+		</div>
+	</form>
+</div>
+</main>
+</div>
+<script src="../assets/wpui.js"></script>
+<script src="demo.js"></script>
+<script>
+	// Demo only: a real form posts to options.php and WordPress shows the notice.
+	document.getElementById('settings-form').addEventListener('submit', function (e) {
+		e.preventDefault();
+		var n = document.getElementById('saved');
+		n.hidden = false; n.scrollIntoView({ block: 'nearest' });
+	});
+	document.getElementById('settings-form').addEventListener('reset', function () {
+		setTimeout(function () { document.querySelectorAll('.wpui-multiselect').forEach(function (s) { s.dispatchEvent(new Event('wpui:sync')); }); });
+	});
+</script>
+</body>
+</html>

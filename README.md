@@ -39,6 +39,7 @@ Agent Skills solve this by giving AI assistants **expert-level WordPress knowled
 | **wp-plugin-directory-guidelines** | WordPress Plugin Directory Guidelines |
 | **blueprint** | WordPress Playground Blueprints for declarative environment setup |
 | **wp-env** | Local WordPress development with `@wordpress/env`: setup, configuration, WP-CLI, Xdebug, troubleshooting |
+| **wp-admin-ui** | Bilingual (LTR + RTL / English + Persian) plugin admin UI kit: settings pages, switches, multi-select, tabs, paginated tables, modals |
 
 ## How It Works
 

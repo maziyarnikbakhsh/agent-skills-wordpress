@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WPUI Data Table</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="../assets/wpui.css">
+</head>
+<body>
+<div class="demo-bar">
+	<strong data-fa="کیت رابط ادمین">WPUI Kit</strong>
+	<span class="demo-links"><a href="index.html" data-fa="اجزا">Components</a> · <a href="settings.html" data-fa="صفحه تنظیمات">Settings page</a> · <a href="table.html" data-fa="جدول داده">Data table</a></span>
+	<div class="demo-lang" role="group" aria-label="Language">
+		<button type="button" data-demo-lang="en" aria-pressed="true">English</button>
+		<button type="button" data-demo-lang="fa" aria-pressed="false">فارسی</button>
+	</div>
+</div>
+<div class="demo-shell">
+<nav class="demo-menu" aria-label="Admin menu">
+	<a href="index.html" data-fa="اجزا">Components</a>
+	<a href="settings.html" data-fa="تنظیمات">Settings</a>
+	<a href="table.html" aria-current="page" data-fa="جدول">Table</a>
+</nav>
+<main class="demo-main">
+<!--
+	Client-side mode (this demo): all rows are in the DOM; WPUI filters/sorts/paginates them.
+	Good for up to a few hundred rows. For larger data, render one page on the server and
+	use the same classes for the pagination links (see references/tables-and-pagination.md).
+-->
+<div class="wpui">
+	<header class="wpui-header">
+		<h1 data-fa="مشتریان">Customers</h1>
+		<div class="wpui-header__actions">
+			<button type="button" class="wpui-btn wpui-btn--primary"><span data-fa="افزودن مشتری">Add customer</span></button>
+		</div>
+	</header>
+
+	<div data-wpui-table data-page-size="10" data-page-sizes="10,25,50" data-empty="No customers match your filters." data-fa-data-empty="مشتری‌ای با این فیلترها یافت نشد.">
+		<div class="wpui-toolbar">
+			<div class="wpui-search">
+				<svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+				<label for="q" class="wpui-sr-only" data-fa="جستجوی مشتریان">Search customers</label>
+				<input class="wpui-input" id="q" type="search" data-wpui-search placeholder="Search name or email…" data-fa-placeholder="جستجوی نام یا ایمیل…">
+			</div>
+			<label for="f-status" class="wpui-sr-only" data-fa="وضعیت">Status</label>
+			<select class="wpui-select" id="f-status" data-wpui-filter="status">
+				<option value="" data-fa="همه وضعیت‌ها">All statuses</option>
+				<option value="active" data-fa="فعال">Active</option>
+				<option value="pending" data-fa="در انتظار">Pending</option>
+				<option value="failed" data-fa="ناموفق">Failed</option>
+				<option value="archived" data-fa="بایگانی">Archived</option>
+			</select>
+			<label for="f-role" class="wpui-sr-only" data-fa="نقش">Role</label>
+			<select class="wpui-multiselect" id="f-role" multiple data-wpui-filter="role" data-placeholder="All roles" data-fa-data-placeholder="همه نقش‌ها">
+				<option value="customer" data-fa="مشتری">Customer</option>
+				<option value="subscriber" data-fa="مشترک">Subscriber</option>
+				<option value="wholesale" data-fa="عمده‌فروش">Wholesale</option>
+				<option value="vip" data-fa="ویژه">VIP</option>
+			</select>
+		</div>
+
+		<div class="wpui-bulkbar" data-wpui-bulkbar hidden>
+			<strong data-wpui-selected-count></strong>
+			<button type="button" class="wpui-btn wpui-btn--sm" id="export"><span data-fa="خروجی CSV">Export CSV</span></button>
+			<button type="button" class="wpui-btn wpui-btn--sm wpui-btn--danger" data-wpui-open="confirm-delete"><span data-fa="حذف">Delete</span></button>
+		</div>
+
+		<div class="wpui-table-wrap">
+			<table class="wpui-table wpui-table--stack">
+				<caption class="wpui-sr-only" data-fa="فهرست مشتریان">Customer list</caption>
+				<thead>
+					<tr>
+						<th class="wpui-col-check"><input type="checkbox" data-wpui-check-all aria-label="Select all on this page" data-fa-aria-label="انتخاب همه در این صفحه"></th>
+						<th scope="col" data-sort="text"><span data-fa="مشتری">Customer</span></th>
+						<th scope="col" data-sort="text"><span data-fa="نقش">Role</span></th>
+						<th scope="col" data-sort="text"><span data-fa="وضعیت">Status</span></th>
+						<th scope="col" class="wpui-num" data-sort="number"><span data-fa="سفارش‌ها">Orders</span></th>
+						<th scope="col" class="wpui-num" data-sort="number"><span data-fa="مجموع خرید (هزار تومان)">Total spent ($)</span></th>
+						<th scope="col" data-sort="text"><span data-fa="تاریخ عضویت">Joined</span></th>
+						<th scope="col" class="wpui-col-actions"><span class="wpui-sr-only" data-fa="عملیات">Actions</span></th>
+					</tr>
+				</thead>
+				<tbody id="rows"></tbody>
+			</table>
+		</div>
+
+		<div data-wpui-pagination></div>
+	</div>
+
+	<dialog class="wpui-modal" id="confirm-delete" aria-labelledby="cd-title">
+		<form method="dialog">
+			<div class="wpui-modal__head"><h2 id="cd-title" data-fa="حذف مشتریان انتخاب‌شده؟">Delete selected customers?</h2></div>
+			<div class="wpui-modal__body"><p data-fa="این عمل قابل بازگشت نیست.">This action cannot be undone.</p></div>
+			<div class="wpui-modal__foot">
+				<button type="button" class="wpui-btn wpui-btn--ghost" data-wpui-close><span data-fa="انصراف">Cancel</span></button>
+				<button class="wpui-btn wpui-btn--danger" value="confirm"><span data-fa="حذف">Delete</span></button>
+			</div>
+		</form>
+	</dialog>
+</div>
+</main>
+</div>
+<script src="../assets/wpui.js"></script>
+<script src="demo.js"></script>
+<script>
+(function () {
+	// Deterministic fake data (same rows in both languages).
+	var seed = 7;
+	function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+	function pick(a) { return a[Math.floor(rand() * a.length)]; }
+	var FIRST = [['Sara','سارا'],['Ali','علی'],['Maryam','مریم'],['Reza','رضا'],['Neda','ندا'],['Hamid','حمید'],['Laleh','لاله'],['Kaveh','کاوه'],['Shirin','شیرین'],['Babak','بابک'],['Yasaman','یاسمن'],['Arash','آرش']];
+	var LAST = [['Ahmadi','احمدی'],['Karimi','کریمی'],['Hosseini','حسینی'],['Moradi','مرادی'],['Rahimi','رحیمی'],['Jafari','جعفری'],['Sadeghi','صادقی']];
+	var ROLES = { customer: ['Customer','مشتری'], subscriber: ['Subscriber','مشترک'], wholesale: ['Wholesale','عمده‌فروش'], vip: ['VIP','ویژه'] };
+	var STATUS = { active: ['Active','فعال','success'], pending: ['Pending','در انتظار','warning'], failed: ['Failed','ناموفق','danger'], archived: ['Archived','بایگانی',''] };
+	var DATA = [];
+	for (var i = 0; i < 57; i++) {
+		var f = pick(FIRST), l = pick(LAST);
+		DATA.push({
+			id: i + 1, first: f, last: l,
+			email: f[0].toLowerCase() + '.' + l[0].toLowerCase() + (i + 1) + '@example.com',
+			role: pick(Object.keys(ROLES)), status: pick(Object.keys(STATUS)),
+			orders: Math.floor(rand() * 40), total: Math.round(rand() * 480000) / 100,
+			joined: new Date(Date.UTC(2025, 0, 1) + Math.floor(rand() * 700) * 864e5)
+		});
+	}
+
+	function td(label, cls, children, value) {
+		var c = document.createElement('td');
+		c.setAttribute('data-label', label);
+		if (cls) c.className = cls;
+		if (value !== undefined) c.setAttribute('data-value', value);
+		children.forEach(function (n) { c.appendChild(typeof n === 'string' ? document.createTextNode(n) : n); });
+		return c;
+	}
+	function node(tag, cls, text, attrs) {
+		var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text;
+		Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); }); return n;
+	}
+
+	function render(lang) {
+		var fa = lang === 'fa', L = fa ? 1 : 0, locale = fa ? 'fa-IR' : 'en-US';
+		var money = new Intl.NumberFormat(locale, { minimumFractionDigits: fa ? 0 : 2, maximumFractionDigits: fa ? 0 : 2 });
+		var count = new Intl.NumberFormat(locale);
+		var date = new Intl.DateTimeFormat(fa ? 'fa-IR-u-ca-persian' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+		var H = fa ? ['مشتری','نقش','وضعیت','سفارش‌ها','مجموع خرید','تاریخ عضویت','عملیات'] : ['Customer','Role','Status','Orders','Total','Joined','Actions'];
+		var tbody = document.getElementById('rows'), frag = document.createDocumentFragment();
+		DATA.forEach(function (d) {
+			var name = d.first[L] + ' ' + d.last[L], s = STATUS[d.status];
+			var tr = document.createElement('tr');
+			tr.setAttribute('data-status', d.status);
+			tr.setAttribute('data-role', d.role);
+			var check = node('input', '', '', { type: 'checkbox', 'data-wpui-check': '', value: d.id, 'aria-label': (fa ? 'انتخاب ' : 'Select ') + name });
+			var title = node('a', 'wpui-table__title', name, { href: '#customer-' + d.id });
+			var email = node('span', 'wpui-table__sub wpui-ltr', d.email, { dir: 'ltr' });
+			tr.appendChild(td('', 'wpui-col-check', [check]));
+			tr.appendChild(td(H[0], '', [title, email], name));
+			tr.appendChild(td(H[1], '', [ROLES[d.role][L]]));
+			tr.appendChild(td(H[2], '', [node('span', 'wpui-badge' + (s[2] ? ' wpui-badge--' + s[2] : ''), s[L])], s[L]));
+			tr.appendChild(td(H[3], 'wpui-num', [count.format(d.orders)], d.orders));
+			// Sort by the raw number, display the localized one.
+			var total = fa ? d.total * 10 : d.total;
+			tr.appendChild(td(H[4], 'wpui-num', [money.format(total)], total));
+			tr.appendChild(td(H[5], '', [date.format(d.joined)], d.joined.toISOString()));
+			tr.appendChild(td(H[6], 'wpui-col-actions', [node('button', 'wpui-btn wpui-btn--sm wpui-btn--ghost', fa ? 'ویرایش' : 'Edit', { type: 'button' })]));
+			frag.appendChild(tr);
+		});
+		tbody.innerHTML = '';
+		tbody.appendChild(frag);
+	}
+	document.addEventListener('demo:lang', function (e) { render(e.detail.lang); });
+
+	document.getElementById('export').addEventListener('click', function () {
+		var rows = document.querySelector('[data-wpui-table]')._wpui.selectedRows();
+		alert('Would export IDs: ' + rows.map(function (r) { return r.querySelector('[data-wpui-check]').value; }).join(', '));
+	});
+})();
+</script>
+</body>
+</html>
