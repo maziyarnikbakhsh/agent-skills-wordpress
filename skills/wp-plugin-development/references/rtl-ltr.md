@@ -23,7 +23,7 @@ Things logical properties cannot express — add a `[dir="rtl"]` override and ma
 - `transform: translateX(...)`, keyframe animations that slide horizontally
 - box-shadow / gradient offsets that imply a side
 
-Run the checker: `node skills/wp-admin-ui/scripts/check_rtl_css.mjs path/to/css`.
+Run the checker: `node skills/wp-plugin-development/scripts/check_rtl_css.mjs path/to/css`.
 
 ## 2. Icons
 

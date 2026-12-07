@@ -3,7 +3,7 @@
  * Flags physical (direction-dependent) CSS that breaks RTL admin screens and
  * suggests the logical-property replacement.
  *
- * Usage: node skills/wp-admin-ui/scripts/check_rtl_css.mjs <file-or-dir> [...]
+ * Usage: node skills/wp-plugin-development/scripts/check_rtl_css.mjs <file-or-dir> [...]
  *   Scans .css / .scss files (directories recursively, skipping node_modules,
  *   vendor and *-rtl.css). Add the comment "rtl-ok" on a line to allow it.
  * Exit code: 0 = clean, 1 = findings, 2 = usage error.
