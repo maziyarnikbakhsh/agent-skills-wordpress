@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WPUI Plugin App</title>
+<!-- Demo only. In a plugin, bundle fonts locally (see references/rtl-ltr.md). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="../assets/wpui.css">
+</head>
+<body>
+<div class="demo-bar">
+	<strong data-fa="کیت رابط ادمین">WPUI Kit</strong>
+	<span class="demo-links"><a href="app.html" data-fa="صفحات افزونه">Plugin app</a> · <a href="index.html" data-fa="اجزا">Components</a></span>
+	<div class="demo-lang" role="group" aria-label="Language">
+		<button type="button" data-demo-lang="en" aria-pressed="true">English</button>
+		<button type="button" data-demo-lang="fa" aria-pressed="false">فارسی</button>
+	</div>
+</div>
+<div class="demo-shell">
+<nav class="demo-menu" aria-label="Admin menu">
+	<a href="#" data-fa="پیشخوان">Dashboard</a>
+	<a href="#" data-fa="نوشته‌ها">Posts</a>
+	<a href="app.html" aria-current="page" data-fa="اسمارت نوتیفای">Smart Notify</a>
+	<a href="index.html" data-fa="اجزا (کیت)">Components (kit)</a>
+</nav>
+<main class="demo-main">
+
+<!--
+	In WordPress: the callback of add_menu_page(). See references/php-integration.md.
+	<hr class="wp-header-end"> is where WordPress (and other plugins) insert their admin
+	notices, so they appear ABOVE the plugin header.
+-->
+<div class="wrap wpui-wrap">
+	<hr class="wp-header-end">
+	<div class="notice notice-info"><p data-fa="(نمونه اعلان هسته یا افزونه دیگر) نسخه جدید وردپرس در دسترس است.">(Example core / third-party notice) A new WordPress version is available.</p></div>
+
+	<div class="wpui" data-scheme="light">
+
+		<!-- 1) Plugin notices -->
+		<div class="wpui-notices">
+			<div class="wpui-notice wpui-notice--warning" role="status">
+				<svg class="wpui-icon wpui-notice__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>
+				<p data-fa="لایسنس شما تا ۷ روز دیگر منقضی می‌شود.">Your license expires in 7 days.</p>
+				<a class="wpui-btn wpui-btn--sm" href="#"><span data-fa="تمدید">Renew</span></a>
+				<button type="button" class="wpui-notice__close" aria-label="Dismiss" data-fa-aria-label="بستن">×</button>
+			</div>
+		</div>
+
+		<!-- 2) Plugin header: name, version, developer -->
+		<header class="wpui-appbar">
+			<div class="wpui-brand">
+				<span class="wpui-brand__logo" aria-hidden="true">SN</span>
+				<div class="wpui-brand__text">
+					<h1 class="wpui-brand__name"><span data-fa="اسمارت نوتیفای">Smart Notify</span> <span class="wpui-badge wpui-badge--primary wpui-badge--plain wpui-version">v1.2.0</span></h1>
+					<p class="wpui-brand__by"><span data-fa="توسعه‌دهنده:">by</span> <a href="#" data-fa="استودیو نمونه">Example Studio</a></p>
+				</div>
+			</div>
+			<div class="wpui-appbar__actions">
+				<a class="wpui-btn wpui-btn--ghost" href="#">
+					<svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+					<span data-fa="مستندات">Docs</span>
+				</a>
+				<a class="wpui-btn wpui-btn--ghost" href="#">
+					<svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
+					<span data-fa="پشتیبانی">Support</span>
+				</a>
+				<button type="button" class="wpui-btn wpui-btn--icon" data-wpui-scheme-toggle aria-pressed="false" aria-label="Dark mode" data-fa-aria-label="حالت تیره">
+					<svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+				</button>
+			</div>
+		</header>
+
+		<!-- 3) Sidebar + content -->
+		<div class="wpui-app">
+			<aside class="wpui-sidebar">
+				<nav class="wpui-sidenav" data-wpui-tabs data-wpui-hash aria-label="Plugin sections" data-fa-aria-label="بخش‌های افزونه">
+					<div class="wpui-sidenav__group" data-fa="نمای کلی">Overview</div>
+					<button type="button" class="wpui-sidenav__item" aria-controls="dashboard">
+						<svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+						<span data-fa="داشبورد">Dashboard</span>
+					</button>
+					<div class="wpui-sidenav__group" data-fa="تنظیمات">Settings</div>
+					<button type="button" class="wpui-sidenav__item" aria-controls="general">
+						<svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+						<span data-fa="عمومی">General</span>
+					</button>
+					<button type="button" class="wpui-sidenav__item" aria-controls="channels">
+						<svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+						<span data-fa="کانال‌ها">Channels</span>
+					</button>
+					<div class="wpui-sidenav__group" data-fa="داده‌ها">Data</div>
+					<button type="button" class="wpui-sidenav__item" aria-controls="customers">
+						<svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+						<span data-fa="مشتریان">Customers</span>
+						<span class="wpui-sidenav__count" data-num="57">57</span>
+					</button>
+					<button type="button" class="wpui-sidenav__item" aria-controls="logs">
+						<svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+						<span data-fa="گزارش‌ها">Logs</span>
+					</button>
+				</nav>
+				<div class="wpui-sidenav__footer">
+					<strong data-fa="ارتقا به نسخه حرفه‌ای">Upgrade to Pro</strong>
+					<p data-fa="پیامک انبوه، گزارش‌های پیشرفته و پشتیبانی ویژه.">Bulk SMS, advanced reports and priority support.</p>
+					<a class="wpui-btn wpui-btn--primary wpui-btn--sm" href="#"><span data-fa="مشاهده پلن‌ها">See plans</span></a>
+				</div>
+			</aside>
+
+			<div class="wpui-app__content">
+
+				<!-- Dashboard -->
+				<section class="wpui-tabpanel" id="dashboard">
+					<div class="wpui-page-head">
+						<div class="wpui-page-head__text">
+							<h2 data-fa="داشبورد">Dashboard</h2>
+							<p data-fa="خلاصه عملکرد ۳۰ روز گذشته.">Performance over the last 30 days.</p>
+						</div>
+						<div class="wpui-page-head__actions">
+							<button type="button" class="wpui-btn wpui-btn--primary" id="send-test">
+								<svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
+								<span data-fa="ارسال آزمایشی">Send test</span>
+							</button>
+						</div>
+					</div>
+					<div class="wpui-stats">
+						<div class="wpui-stat">
+							<div class="wpui-stat__label" data-fa="پیام‌های ارسال‌شده">Messages sent</div>
+							<div class="wpui-stat__value" data-num="12480">12,480</div>
+							<div class="wpui-stat__delta is-up"><b data-fa="↑ ۱۲٫۵٪">↑ 12.5%</b> <span data-fa="نسبت به ماه قبل">vs last month</span></div>
+						</div>
+						<div class="wpui-stat">
+							<div class="wpui-stat__label" data-fa="نرخ تحویل">Delivery rate</div>
+							<div class="wpui-stat__value" data-num="98.2" data-suffix="%">98.2%</div>
+							<div class="wpui-stat__delta is-up"><b data-fa="↑ ۰٫۴٪">↑ 0.4%</b> <span data-fa="نسبت به ماه قبل">vs last month</span></div>
+						</div>
+						<div class="wpui-stat">
+							<div class="wpui-stat__label" data-fa="خطاها">Failures</div>
+							<div class="wpui-stat__value" data-num="37">37</div>
+							<div class="wpui-stat__delta is-down"><b data-fa="↑ ۸">↑ 8</b> <span data-fa="نسبت به ماه قبل">vs last month</span></div>
+						</div>
+						<div class="wpui-stat" aria-busy="true">
+							<div class="wpui-stat__label" data-fa="درآمد (در حال بارگذاری)">Revenue (loading)</div>
+							<span class="wpui-skeleton" style="width:60%;height:28px;margin-block:8px 10px"></span>
+							<span class="wpui-skeleton" style="width:40%"></span>
+						</div>
+					</div>
+					<section class="wpui-card">
+						<div class="wpui-card__head">
+							<div><h3 data-fa="مشتریان جدید">Recent customers</h3><p data-fa="آخرین ثبت‌نام‌ها">Latest sign-ups</p></div>
+							<a class="wpui-btn wpui-btn--sm" href="#customers"><span data-fa="مشاهده همه">View all</span></a>
+						</div>
+						<div class="wpui-card__body wpui-card__body--flush">
+							<table class="wpui-table wpui-table--stack">
+								<thead><tr>
+									<th scope="col" data-fa="مشتری">Customer</th>
+									<th scope="col" data-fa="وضعیت">Status</th>
+									<th scope="col" class="wpui-num" data-fa="سفارش‌ها">Orders</th>
+								</tr></thead>
+								<tbody id="recent"></tbody>
+							</table>
+						</div>
+					</section>
+				</section>
+
+				<!--
+					One form for every settings section: hidden sections still submit, so saving
+					from "Channels" never wipes "General". In WordPress: action="options.php" +
+					settings_fields( 'smart_notify' ).
+				-->
+				<form id="settings-form" action="options.php" method="post" data-wpui-dirty>
+
+					<!-- General -->
+					<section class="wpui-tabpanel" id="general" hidden>
+						<div class="wpui-page-head"><div class="wpui-page-head__text">
+							<h2 data-fa="تنظیمات عمومی">General settings</h2>
+							<p data-fa="این تنظیمات روی همه کانال‌ها اعمال می‌شود.">These apply to every channel.</p>
+						</div></div>
+						<section class="wpui-card"><div class="wpui-card__body">
+							<div class="wpui-field wpui-field--row">
+								<label class="wpui-label" for="enabled"><span data-fa="فعال‌سازی">Enable</span><small data-fa="توقف موقت همه ارسال‌ها.">Pause all sending at once.</small></label>
+								<div class="wpui-control">
+									<label class="wpui-switch-label">
+										<input type="hidden" name="smart_notify[enabled]" value="0">
+										<input type="checkbox" role="switch" class="wpui-switch" id="enabled" name="smart_notify[enabled]" value="1" checked>
+										<span data-fa="ارسال اعلان‌ها فعال است">Notifications are sent</span>
+									</label>
+								</div>
+							</div>
+							<div class="wpui-field wpui-field--row">
+								<label class="wpui-label" for="sender"><span data-fa="نام فرستنده">Sender name</span><small data-fa="در ابتدای هر پیام نمایش داده می‌شود.">Shown at the start of each message.</small></label>
+								<div class="wpui-control"><input class="wpui-input wpui-input--md" id="sender" name="smart_notify[sender]" value="My Shop"></div>
+							</div>
+							<div class="wpui-field wpui-field--row">
+								<label class="wpui-label" for="admin-email"><span data-fa="ایمیل مدیر">Admin email</span><small data-fa="گزارش‌ها به این آدرس ارسال می‌شود.">Reports are sent here.</small></label>
+								<div class="wpui-control"><input class="wpui-input wpui-input--md wpui-ltr" dir="ltr" type="email" id="admin-email" name="smart_notify[email]" value="admin@example.com"></div>
+							</div>
+							<div class="wpui-field wpui-field--row">
+								<label class="wpui-label" for="roles"><span data-fa="دریافت‌کنندگان">Recipients</span><small data-fa="نقش‌هایی که گزارش دریافت می‌کنند.">Roles that receive reports.</small></label>
+								<div class="wpui-control">
+									<select class="wpui-multiselect" id="roles" name="smart_notify[roles][]" multiple data-actions data-placeholder="Choose roles…" data-fa-data-placeholder="نقش‌ها را انتخاب کنید…">
+										<option value="administrator" selected data-fa="مدیر کل">Administrator</option>
+										<option value="editor" data-fa="ویرایشگر">Editor</option>
+										<option value="author" data-fa="نویسنده">Author</option>
+										<option value="shop_manager" selected data-fa="مدیر فروشگاه">Shop manager</option>
+										<option value="customer" data-fa="مشتری">Customer</option>
+									</select>
+								</div>
+							</div>
+							<div class="wpui-field wpui-field--row">
+								<span class="wpui-label" id="freq-l"><span data-fa="تناوب گزارش">Report frequency</span></span>
+								<div class="wpui-control">
+									<div class="wpui-segmented" role="radiogroup" aria-labelledby="freq-l">
+										<input type="radio" name="smart_notify[freq]" id="fq-d" value="daily"><label for="fq-d" data-fa="روزانه">Daily</label>
+										<input type="radio" name="smart_notify[freq]" id="fq-w" value="weekly" checked><label for="fq-w" data-fa="هفتگی">Weekly</label>
+										<input type="radio" name="smart_notify[freq]" id="fq-m" value="monthly"><label for="fq-m" data-fa="ماهانه">Monthly</label>
+									</div>
+								</div>
+							</div>
+							<div class="wpui-field wpui-field--row">
+								<label class="wpui-label" for="retries"><span data-fa="تلاش مجدد">Retry attempts</span><small data-fa="در صورت خطای ارسال.">When delivery fails.</small></label>
+								<div class="wpui-control">
+									<div class="wpui-input-group" style="max-width:200px">
+										<input class="wpui-input" id="retries" type="number" min="0" max="10" name="smart_notify[retries]" value="3">
+										<span class="wpui-input-group__addon" data-fa="بار">times</span>
+									</div>
+								</div>
+							</div>
+						</div></section>
+					</section>
+
+					<!-- Channels -->
+					<section class="wpui-tabpanel" id="channels" hidden>
+						<div class="wpui-page-head"><div class="wpui-page-head__text">
+							<h2 data-fa="کانال‌های ارسال">Delivery channels</h2>
+							<p data-fa="هر کانال را جداگانه فعال کنید.">Enable each channel separately.</p>
+						</div></div>
+						<section class="wpui-card"><div class="wpui-card__body">
+							<div class="wpui-switch-row">
+								<label for="ch-email"><strong data-fa="ایمیل">Email</strong><span class="wpui-help" data-fa="از wp_mail() استفاده می‌کند.">Uses wp_mail().</span></label>
+								<input type="checkbox" role="switch" class="wpui-switch" id="ch-email" name="smart_notify[channels][]" value="email" checked>
+							</div>
+							<div class="wpui-switch-row">
+								<label for="ch-sms"><strong data-fa="پیامک">SMS</strong><span class="wpui-help" data-fa="نیازمند پنل پیامک.">Requires an SMS gateway.</span></label>
+								<input type="checkbox" role="switch" class="wpui-switch" id="ch-sms" name="smart_notify[channels][]" value="sms" checked>
+							</div>
+							<div class="wpui-switch-row">
+								<label for="ch-tg"><strong data-fa="تلگرام">Telegram</strong><span class="wpui-help" data-fa="ارسال به کانال یا گروه.">Post to a channel or group.</span></label>
+								<input type="checkbox" role="switch" class="wpui-switch" id="ch-tg" name="smart_notify[channels][]" value="telegram">
+							</div>
+						</div></section>
+						<section class="wpui-card">
+							<div class="wpui-card__head"><div><h3 data-fa="پنل پیامک">SMS gateway</h3><p data-fa="اطلاعات اتصال سرویس‌دهنده.">Provider connection details.</p></div></div>
+							<div class="wpui-card__body">
+								<div class="wpui-field wpui-field--row">
+									<label class="wpui-label" for="gw" data-fa="سرویس‌دهنده">Provider</label>
+									<div class="wpui-control">
+										<select class="wpui-select wpui-input--md" id="gw" name="smart_notify[gateway]">
+											<option value="" data-fa="— انتخاب کنید —">— Select —</option>
+											<option value="kavenegar" selected data-fa="کاوه‌نگار">Kavenegar</option>
+											<option value="melipayamak" data-fa="ملی پیامک">Melipayamak</option>
+											<option value="twilio">Twilio</option>
+										</select>
+									</div>
+								</div>
+								<div class="wpui-field wpui-field--row">
+									<label class="wpui-label" for="apikey" data-fa="کلید API">API key</label>
+									<div class="wpui-control">
+										<input class="wpui-input wpui-input--md wpui-ltr" dir="ltr" id="apikey" type="password" name="smart_notify[api_key]" autocomplete="off" aria-describedby="apikey-help">
+										<p class="wpui-help" id="apikey-help" data-fa="در صورت امکان از ثابت در wp-config.php استفاده کنید.">Prefer a constant in wp-config.php when possible.</p>
+									</div>
+								</div>
+							</div>
+						</section>
+					</section>
+
+					<div class="wpui-savebar" hidden>
+						<span class="wpui-savebar__text" data-fa="تغییرات ذخیره نشده">Unsaved changes</span>
+						<button type="reset" class="wpui-btn wpui-btn--ghost"><span data-fa="لغو">Discard</span></button>
+						<button type="submit" class="wpui-btn wpui-btn--primary"><span data-fa="ذخیره تغییرات">Save changes</span></button>
+					</div>
+				</form>
+
+				<!-- Customers -->
+				<section class="wpui-tabpanel" id="customers" hidden>
+					<div class="wpui-page-head">
+						<div class="wpui-page-head__text">
+							<h2 data-fa="مشتریان">Customers</h2>
+							<p data-fa="جستجو، فیلتر و مدیریت گروهی.">Search, filter and manage in bulk.</p>
+						</div>
+						<div class="wpui-page-head__actions">
+							<button type="button" class="wpui-btn wpui-btn--primary"><span data-fa="افزودن مشتری">Add customer</span></button>
+						</div>
+					</div>
+					<div data-wpui-table data-page-size="10" data-page-sizes="10,25,50" data-empty="No customers match your filters." data-fa-data-empty="مشتری‌ای با این فیلترها یافت نشد.">
+						<div class="wpui-toolbar">
+							<div class="wpui-search">
+								<svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+								<label for="q" class="wpui-sr-only" data-fa="جستجوی مشتریان">Search customers</label>
+								<input class="wpui-input" id="q" type="search" data-wpui-search placeholder="Search name or email…" data-fa-placeholder="جستجوی نام یا ایمیل…">
+							</div>
+							<label for="f-status" class="wpui-sr-only" data-fa="وضعیت">Status</label>
+							<select class="wpui-select" id="f-status" data-wpui-filter="status">
+								<option value="" data-fa="همه وضعیت‌ها">All statuses</option>
+								<option value="active" data-fa="فعال">Active</option>
+								<option value="pending" data-fa="در انتظار">Pending</option>
+								<option value="failed" data-fa="ناموفق">Failed</option>
+								<option value="archived" data-fa="بایگانی">Archived</option>
+							</select>
+							<label for="f-role" class="wpui-sr-only" data-fa="نقش">Role</label>
+							<select class="wpui-multiselect" id="f-role" multiple data-wpui-filter="role" data-placeholder="All roles" data-fa-data-placeholder="همه نقش‌ها">
+								<option value="customer" data-fa="مشتری">Customer</option>
+								<option value="subscriber" data-fa="مشترک">Subscriber</option>
+								<option value="wholesale" data-fa="عمده‌فروش">Wholesale</option>
+								<option value="vip" data-fa="ویژه">VIP</option>
+							</select>
+							<div class="wpui-toolbar__end">
+								<button type="button" class="wpui-btn"><span data-fa="خروجی CSV">Export CSV</span></button>
+							</div>
+						</div>
+						<div class="wpui-bulkbar" data-wpui-bulkbar hidden>
+							<strong data-wpui-selected-count></strong>
+							<button type="button" class="wpui-btn wpui-btn--sm"><span data-fa="تغییر وضعیت">Change status</span></button>
+							<button type="button" class="wpui-btn wpui-btn--sm wpui-btn--danger" data-wpui-open="confirm-delete"><span data-fa="حذف">Delete</span></button>
+						</div>
+						<div class="wpui-table-wrap">
+							<table class="wpui-table wpui-table--stack">
+								<caption class="wpui-sr-only" data-fa="فهرست مشتریان">Customer list</caption>
+								<thead><tr>
+									<th class="wpui-col-check"><input type="checkbox" data-wpui-check-all aria-label="Select all on this page" data-fa-aria-label="انتخاب همه در این صفحه"></th>
+									<th scope="col" data-sort="text"><span data-fa="مشتری">Customer</span></th>
+									<th scope="col" data-sort="text"><span data-fa="نقش">Role</span></th>
+									<th scope="col" data-sort="text"><span data-fa="وضعیت">Status</span></th>
+									<th scope="col" class="wpui-num" data-sort="number"><span data-fa="سفارش‌ها">Orders</span></th>
+									<th scope="col" data-sort="text"><span data-fa="تاریخ عضویت">Joined</span></th>
+									<th scope="col" class="wpui-col-actions"><span class="wpui-sr-only" data-fa="عملیات">Actions</span></th>
+								</tr></thead>
+								<tbody id="rows"></tbody>
+							</table>
+						</div>
+						<div data-wpui-pagination></div>
+					</div>
+				</section>
+
+				<!-- Logs (empty state) -->
+				<section class="wpui-tabpanel" id="logs" hidden>
+					<div class="wpui-page-head"><div class="wpui-page-head__text">
+						<h2 data-fa="گزارش‌ها">Logs</h2>
+						<p data-fa="تاریخچه ارسال‌ها و خطاها.">Delivery history and errors.</p>
+					</div></div>
+					<section class="wpui-card"><div class="wpui-empty">
+						<span class="wpui-empty__icon"><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+						<h3 data-fa="هنوز گزارشی ثبت نشده">No logs yet</h3>
+						<p data-fa="بعد از اولین ارسال، رویدادها اینجا نمایش داده می‌شوند.">Events show up here after the first delivery.</p>
+						<button type="button" class="wpui-btn" id="send-test-2"><span data-fa="ارسال آزمایشی">Send test</span></button>
+					</div></section>
+				</section>
+			</div>
+		</div>
+
+		<dialog class="wpui-modal" id="confirm-delete" aria-labelledby="cd-title">
+			<form method="dialog">
+				<div class="wpui-modal__head"><h2 id="cd-title" data-fa="حذف مشتریان انتخاب‌شده؟">Delete selected customers?</h2></div>
+				<div class="wpui-modal__body"><p data-fa="این عمل قابل بازگشت نیست.">This action cannot be undone.</p></div>
+				<div class="wpui-modal__foot">
+					<button type="button" class="wpui-btn wpui-btn--ghost" data-wpui-close><span data-fa="انصراف">Cancel</span></button>
+					<button class="wpui-btn wpui-btn--danger" value="confirm"><span data-fa="حذف">Delete</span></button>
+				</div>
+			</form>
+		</dialog>
+	</div>
+</div>
+</main>
+</div>
+<script src="../assets/wpui.js"></script>
+<script src="demo.js"></script>
+<script>
+(function () {
+	// Deterministic fake data (same rows in both languages).
+	var seed = 7;
+	function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+	function pick(a) { return a[Math.floor(rand() * a.length)]; }
+	var FIRST = [['Sara','سارا'],['Ali','علی'],['Maryam','مریم'],['Reza','رضا'],['Neda','ندا'],['Hamid','حمید'],['Laleh','لاله'],['Kaveh','کاوه'],['Shirin','شیرین'],['Babak','بابک'],['Yasaman','یاسمن'],['Arash','آرش']];
+	var LAST = [['Ahmadi','احمدی'],['Karimi','کریمی'],['Hosseini','حسینی'],['Moradi','مرادی'],['Rahimi','رحیمی'],['Jafari','جعفری'],['Sadeghi','صادقی']];
+	var ROLES = { customer: ['Customer','مشتری'], subscriber: ['Subscriber','مشترک'], wholesale: ['Wholesale','عمده‌فروش'], vip: ['VIP','ویژه'] };
+	var STATUS = { active: ['Active','فعال','success'], pending: ['Pending','در انتظار','warning'], failed: ['Failed','ناموفق','danger'], archived: ['Archived','بایگانی',''] };
+	var DATA = [];
+	for (var i = 0; i < 57; i++) {
+		var f = pick(FIRST), l = pick(LAST);
+		DATA.push({
+			id: i + 1, first: f, last: l, hue: Math.floor(rand() * 360),
+			email: f[0].toLowerCase() + '.' + l[0].toLowerCase() + (i + 1) + '@example.com',
+			role: pick(Object.keys(ROLES)), status: pick(Object.keys(STATUS)),
+			orders: Math.floor(rand() * 40),
+			joined: new Date(Date.UTC(2025, 0, 1) + Math.floor(rand() * 700) * 864e5)
+		});
+	}
+
+	function node(tag, cls, text, attrs) {
+		var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text;
+		Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); }); return n;
+	}
+	function td(label, cls, children, value) {
+		var c = node('td', cls, null, { 'data-label': label });
+		if (value !== undefined) c.setAttribute('data-value', value);
+		children.forEach(function (x) { c.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
+		return c;
+	}
+	function person(d, L) {
+		var name = d.first[L] + ' ' + d.last[L], p = node('div', 'wpui-person');
+		p.appendChild(node('span', 'wpui-avatar', d.first[L][0] + d.last[L][0], { 'aria-hidden': 'true', style: '--h:' + d.hue }));
+		var who = node('div');
+		who.appendChild(node('a', 'wpui-table__title', name, { href: '#customer-' + d.id }));
+		who.appendChild(node('span', 'wpui-table__sub wpui-ltr', d.email, { dir: 'ltr' }));
+		p.appendChild(who);
+		return p;
+	}
+	function badge(d, L) { var s = STATUS[d.status]; return node('span', 'wpui-badge' + (s[2] ? ' wpui-badge--' + s[2] : ''), s[L]); }
+
+	function render(lang) {
+		var fa = lang === 'fa', L = fa ? 1 : 0, locale = fa ? 'fa-IR' : 'en-US';
+		var count = new Intl.NumberFormat(locale);
+		var date = new Intl.DateTimeFormat(fa ? 'fa-IR-u-ca-persian' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+		var H = fa ? ['مشتری','نقش','وضعیت','سفارش‌ها','تاریخ عضویت'] : ['Customer','Role','Status','Orders','Joined'];
+
+		var tbody = document.getElementById('rows'), frag = document.createDocumentFragment();
+		DATA.forEach(function (d) {
+			var name = d.first[L] + ' ' + d.last[L];
+			var tr = node('tr', '', null, { 'data-status': d.status, 'data-role': d.role });
+			tr.appendChild(td('', 'wpui-col-check', [node('input', '', null, { type: 'checkbox', 'data-wpui-check': '', value: d.id, 'aria-label': (fa ? 'انتخاب ' : 'Select ') + name })]));
+			tr.appendChild(td(H[0], '', [person(d, L)], name));
+			tr.appendChild(td(H[1], '', [ROLES[d.role][L]]));
+			tr.appendChild(td(H[2], '', [badge(d, L)], STATUS[d.status][L]));
+			tr.appendChild(td(H[3], 'wpui-num', [count.format(d.orders)], d.orders));
+			tr.appendChild(td(H[4], '', [date.format(d.joined)], d.joined.toISOString()));
+			tr.appendChild(td('', 'wpui-col-actions', [node('button', 'wpui-btn wpui-btn--sm wpui-btn--ghost', fa ? 'ویرایش' : 'Edit', { type: 'button' })]));
+			frag.appendChild(tr);
+		});
+		tbody.innerHTML = ''; tbody.appendChild(frag);
+
+		var recent = document.getElementById('recent');
+		recent.innerHTML = '';
+		DATA.slice(0, 5).forEach(function (d) {
+			var tr = node('tr');
+			tr.appendChild(td(H[0], '', [person(d, L)]));
+			tr.appendChild(td(H[2], '', [badge(d, L)]));
+			tr.appendChild(td(H[3], 'wpui-num', [count.format(d.orders)]));
+			recent.appendChild(tr);
+		});
+
+		document.querySelectorAll('[data-num]').forEach(function (n) {
+			n.textContent = count.format(+n.getAttribute('data-num')) + (n.getAttribute('data-suffix') ? (fa ? '٪' : '%') : '');
+		});
+	}
+	document.addEventListener('demo:lang', function (e) { render(e.detail.lang); });
+
+	// "View all" link inside the dashboard jumps to the Customers section.
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest('a[href="#customers"]');
+		if (a) { e.preventDefault(); document.querySelector('[aria-controls="customers"]').click(); }
+	});
+
+	function sendTest() {
+		WPUI.toast(window.demoLang() === 'fa' ? 'پیام آزمایشی ارسال شد.' : 'Test message sent.');
+	}
+	document.getElementById('send-test').addEventListener('click', sendTest);
+	document.getElementById('send-test-2').addEventListener('click', sendTest);
+
+	// Demo only: a real form posts to options.php, then PHP prints <div data-wpui-toast="success">…</div>.
+	document.getElementById('settings-form').addEventListener('submit', function (e) {
+		e.preventDefault();
+		this._wpuiDirty.set(false);
+		WPUI.toast(window.demoLang() === 'fa' ? 'تنظیمات ذخیره شد.' : 'Settings saved.');
+	});
+})();
+</script>
+</body>
+</html>

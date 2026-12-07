@@ -1,0 +1,28 @@
+{
+  "name": "Build a modern bilingual (EN/FA) plugin admin page with header and sidebar",
+  "skills": ["wordpress-router", "wp-project-triage", "wp-plugin-development", "wp-admin-ui"],
+  "query": "My plugin needs a modern admin page: notices on top, a header with the plugin name, version and developer, and a sidebar to switch between Dashboard, Settings (enable switch, multi-select for user roles) and a Customers table with search, status filter and pagination. It must look right in English and Persian (RTL), light and dark.",
+  "expected_behavior": [
+    "Step 1: Run wordpress-router / triage to locate the plugin main file and text domain",
+    "Step 2: Open skills/wp-admin-ui/examples/app.html and index.html to reuse existing markup",
+    "Step 3: Copy assets/wpui.css and assets/wpui.js into the plugin and rename the wpui prefix",
+    "Step 4: Register the page with add_menu_page()/add_submenu_page() and a capability check",
+    "Step 5: Enqueue the kit only from load-{$hook}; pass translated strings via wp_add_inline_script(..., 'before')",
+    "Step 6: Register the option with register_setting() and a sanitize_callback that whitelists multi-select values and treats missing switch/multi-select keys as false/empty",
+    "Step 7: Render switch as input[type=checkbox][role=switch] and multi-select as select[multiple].wpui-multiselect named name[]",
+    "Step 8: Render .wrap > hr.wp-header-end > .wpui > .wpui-notices, .wpui-appbar (name, version, developer), .wpui-app with .wpui-sidebar; keep all settings sections inside one form[data-wpui-dirty] posting to options.php with settings_fields()",
+    "Step 9: Choose client-side table (data-wpui-table) for small data or server-side pagination with paginate_links() and whitelisted orderby",
+    "Step 10: Use logical CSS properties only and run scripts/check_rtl_css.mjs on any custom CSS"
+  ],
+  "success_criteria": [
+    "No physical left/right CSS in plugin styles (check_rtl_css.mjs exits 0)",
+    "Switch knob, chevrons, tabs arrow keys and pagination arrows mirror in RTL",
+    "URLs/emails/API keys use dir=ltr inside RTL pages",
+    "Clearing all multi-select options saves an empty array",
+    "All output escaped; nonce via settings_fields(); manage_options capability enforced",
+    "Assets load only on the plugin's admin screen",
+    "Core and third-party notices render above the plugin header",
+    "Sidebar navigation works with mouse and keyboard and collapses to a horizontal strip on narrow screens",
+    "No remote font or CDN loaded in wp-admin"
+  ]
+}

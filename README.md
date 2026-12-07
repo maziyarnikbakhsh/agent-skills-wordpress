@@ -2,6 +2,8 @@
 
 **Teach AI coding assistants how to build WordPress the right way.**
 
+> **About this fork:** `maziyarnikbakhsh/agent-skills-wordpress` tracks [WordPress/agent-skills](https://github.com/WordPress/agent-skills) and adds **[`wp-admin-ui`](skills/wp-admin-ui/SKILL.md)** — a modern, bilingual (English LTR + Persian RTL) admin UI kit for plugins. All install commands below point to this fork; replace the repository with `WordPress/agent-skills` to get upstream only.
+
 Agent Skills are portable bundles of instructions, checklists, and scripts that help AI assistants (Claude, Copilot, Codex, Cursor, etc.) understand WordPress development patterns, avoid common mistakes, and follow best practices.
 
 > **AI Authorship Disclosure:** These skills were generated using GPT-5.2 Codex (High Reasoning) from official Gutenberg and WordPress documentation, then reviewed and edited by WordPress contributors. We tested skills with AI assistants and iterated based on results. This is v1, and skills will improve as the community uses them and contributes fixes. See [docs/ai-authorship.md](docs/ai-authorship.md) for details. ([WordPress AI Guidelines](https://make.wordpress.org/ai/handbook/ai-guidelines/))
@@ -39,6 +41,7 @@ Agent Skills solve this by giving AI assistants **expert-level WordPress knowled
 | **wp-plugin-directory-guidelines** | WordPress Plugin Directory Guidelines |
 | **blueprint** | WordPress Playground Blueprints for declarative environment setup |
 | **wp-env** | Local WordPress development with `@wordpress/env`: setup, configuration, WP-CLI, Xdebug, troubleshooting |
+| **wp-admin-ui** | Modern bilingual (LTR + RTL / English + Persian) plugin admin UI kit: app shell with header and sidebar, settings, switches, multi-select, paginated tables, toasts, dark mode |
 
 ## How It Works
 
@@ -54,6 +57,8 @@ skills/wp-block-development/
 └── scripts/              # Deterministic helpers (detection, validation)
     └── list_blocks.mjs
 ```
+
+Some skills also ship `assets/` (files to copy into your project) and `examples/` (runnable demos). For example `skills/wp-admin-ui/` contains the CSS/JS kit in `assets/` and HTML demos in `examples/`. The installers below copy the whole skill folder, including these.
 
 When you ask your AI assistant to work on WordPress code, it reads these skills and follows the documented procedures rather than guessing.
 
@@ -77,19 +82,19 @@ You can use both at the same time. When a skill exists in both scopes, the proje
 The fastest way to install a skill is with a single command:
 
 ```bash
-npx skills add WordPress/agent-skills --skill wp-plugin-development
+npx skills add maziyarnikbakhsh/agent-skills-wordpress --skill wp-plugin-development
 ```
 
 To see all available skills:
 
 ```bash
-npx skills add WordPress/agent-skills --list
+npx skills add maziyarnikbakhsh/agent-skills-wordpress --list
 ```
 
 To install multiple skills at once:
 
 ```bash
-npx skills add WordPress/agent-skills --skill wp-plugin-development wp-abilities-api wp-playground
+npx skills add maziyarnikbakhsh/agent-skills-wordpress --skill wp-plugin-development wp-abilities-api wp-playground
 ```
 
 #### Choosing a scope
@@ -99,15 +104,50 @@ npx skills add WordPress/agent-skills --skill wp-plugin-development wp-abilities
 Installing **globally** makes the skill available to your user (across **all** your projects). Adding the `-g` / `--global` flag, it will install your skill with global scope:
 
 ```bash
-npx skills add WordPress/agent-skills --skill wp-plugin-development --global
+npx skills add maziyarnikbakhsh/agent-skills-wordpress --skill wp-plugin-development --global
 ```
+
+### Install the admin UI skill (`wp-admin-ui`)
+
+```bash
+# Project scope (recommended: the kit files are meant to be copied into your plugin)
+npx skills add maziyarnikbakhsh/agent-skills-wordpress --skill wp-admin-ui
+
+# Or together with the plugin skills it builds on
+npx skills add maziyarnikbakhsh/agent-skills-wordpress --skill wp-admin-ui wp-plugin-development wordpress-router wp-project-triage
+```
+
+What you get:
+
+| Path | Purpose |
+|------|---------|
+| `assets/wpui.css`, `assets/wpui.js` | Dependency-free kit: app shell (notices → plugin header with name / version / developer → sidebar sections), cards, fields, toggle switches, multi-select with chips, segmented control, tabs, data table with search / filter / sort / pagination / bulk select, stat cards, toasts, unsaved-changes bar, modal, light / dark mode. CSS logical properties, so one file serves LTR and RTL. |
+| `examples/app.html` | Full plugin page demo with EN / فارسی toggle and dark mode |
+| `examples/index.html` | Every component on one page |
+| `references/` | RTL rules, component markup, PHP integration (enqueue, l10n, Settings API, sanitize), server-side pagination, prefix renaming |
+| `scripts/check_rtl_css.mjs` | Flags `margin-left`, `left:`, `text-align: right`, … that break RTL |
+
+Preview the demos without WordPress (open the files directly, or serve them):
+
+```bash
+python -m http.server 8765 --directory skills/wp-admin-ui
+# then open http://localhost:8765/examples/app.html  (add ?lang=fa for Persian)
+```
+
+Check your plugin's CSS for RTL problems:
+
+```bash
+node skills/wp-admin-ui/scripts/check_rtl_css.mjs path/to/your-plugin/assets
+```
+
+Then ask your assistant, e.g. *"Build the admin page for my plugin with the wp-admin-ui skill: header with name, version and developer, sidebar with Dashboard / Settings / Logs, English and Persian."*
 
 ### Install globally for Claude Code
 
 ```bash
-# Clone agent-skills
-git clone https://github.com/WordPress/agent-skills.git
-cd agent-skills
+# Clone this repository
+git clone https://github.com/maziyarnikbakhsh/agent-skills-wordpress.git
+cd agent-skills-wordpress
 
 # Build the distribution
 node shared/scripts/skillpack-build.mjs --clean
@@ -116,7 +156,7 @@ node shared/scripts/skillpack-build.mjs --clean
 node shared/scripts/skillpack-install.mjs --global
 
 # Or install specific skills only
-node shared/scripts/skillpack-install.mjs --global --skills=wp-playground,wp-block-development
+node shared/scripts/skillpack-install.mjs --global --skills=wp-admin-ui,wp-plugin-development
 ```
 
 This installs skills to `~/.claude/skills/` where Claude Code will automatically discover them.
@@ -124,9 +164,9 @@ This installs skills to `~/.claude/skills/` where Claude Code will automatically
 ### Install into your repo
 
 ```bash
-# Clone agent-skills
-git clone https://github.com/WordPress/agent-skills.git
-cd agent-skills
+# Clone this repository
+git clone https://github.com/maziyarnikbakhsh/agent-skills-wordpress.git
+cd agent-skills-wordpress
 
 # Build the distribution
 node shared/scripts/skillpack-build.mjs --clean
@@ -175,12 +215,12 @@ node shared/scripts/skillpack-install.mjs --list
 node shared/scripts/skillpack-install.mjs --global --dry-run
 
 # Install specific skills to a project (e.g. Claude + Cursor)
-node shared/scripts/skillpack-install.mjs --dest=../my-repo --targets=claude,cursor --skills=wp-wpcli-and-ops
+node shared/scripts/skillpack-install.mjs --dest=../my-repo --targets=claude,cursor --skills=wp-admin-ui,wp-wpcli-and-ops
 ```
 
 ### Manual installation
 
-Copy any skill folder from `skills/` into your project's instructions directory for your AI assistant.
+Copy any skill folder from `skills/` (the whole folder, including `assets/`, `examples/` and `scripts/` when present) into your project's instructions directory for your AI assistant, e.g. `skills/wp-admin-ui` → `.claude/skills/wp-admin-ui`.
 
 ## Compatibility
 

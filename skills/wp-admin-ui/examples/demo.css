@@ -1,0 +1,27 @@
+/* Demo-only chrome: a minimal fake wp-admin frame so the kit can be previewed
+   outside WordPress. Not part of the kit — do not ship this file. */
+body { margin: 0; background: #f0f0f1; color: #1d2327; font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+html:lang(fa) body { font-family: "Vazirmatn", Tahoma, sans-serif; }
+.demo-bar {
+	position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 16px;
+	height: 32px; padding-inline: 12px; background: #1d2327; color: #f0f0f1; font-size: 13px;
+}
+.demo-bar a { color: #f0f0f1; text-decoration: none; }
+.demo-bar a:hover { color: #72aee6; }
+.demo-lang { margin-inline-start: auto; display: flex; }
+.demo-lang button { padding: 1px 10px; font: inherit; color: #c3c4c7; background: transparent; border: 1px solid #3c434a; cursor: pointer; }
+.demo-lang button:first-child { border-start-start-radius: 3px; border-end-start-radius: 3px; }
+.demo-lang button:last-child { border-start-end-radius: 3px; border-end-end-radius: 3px; }
+.demo-lang button[aria-pressed="true"] { color: #fff; background: #2271b1; border-color: #2271b1; }
+.demo-shell { display: flex; min-height: calc(100vh - 32px); }
+.demo-menu { flex: none; width: 160px; padding-block: 8px; background: #1d2327; }
+.demo-menu a { display: block; padding: 8px 12px; color: #f0f0f1; text-decoration: none; }
+.demo-menu a:hover { color: #72aee6; }
+.demo-menu a[aria-current="page"] { background: #2271b1; color: #fff; }
+.demo-main { flex: 1; min-width: 0; padding: 0 20px 48px; }
+.demo-h { margin: 28px 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: #646970; }
+@media (max-width: 782px) { .demo-menu { display: none; } .demo-main { padding-inline: 12px; } .demo-bar .demo-links { display: none; } }
+/* Mimic of core wp-admin notice + .wrap (demo only; WordPress provides these). */
+.wrap { margin-block-start: 10px; }
+.notice { margin: 5px 0 15px; padding: 1px 12px; background: #fff; border: 1px solid #c3c4c7; border-inline-start: 4px solid #72aee6; box-shadow: 0 1px 1px rgb(0 0 0 / .04); font-size: 13px; }
+.notice p { margin: .5em 0; padding: 2px; }

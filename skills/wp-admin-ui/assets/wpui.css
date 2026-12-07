@@ -1,0 +1,647 @@
+/*!
+ * WPUI — modern admin UI kit for WordPress plugins (LTR + RTL, light + dark).
+ * No dependencies. Direction is handled with CSS logical properties, so the
+ * same file works for English (dir="ltr") and Persian (dir="rtl") without an
+ * -rtl.css twin.
+ *
+ *   <div class="wpui">                      light (default)
+ *   <div class="wpui" data-scheme="dark">   dark
+ *   <div class="wpui" data-scheme="auto">   follow the OS
+ *   <div class="wpui" data-accent="admin">  use the user's admin color scheme as accent
+ *
+ * Rename the "wpui" prefix to your plugin's prefix before shipping
+ * (see references/naming-and-prefix.md).
+ */
+
+/* ---------- Tokens ---------- */
+.wpui {
+	--wpui-primary: #4f46e5;
+	--wpui-primary-hover: #4338ca;
+	--wpui-on-primary: #fff;
+	--wpui-primary-soft: color-mix(in srgb, var(--wpui-primary) 10%, transparent);
+	--wpui-ring: color-mix(in srgb, var(--wpui-primary) 28%, transparent);
+	--wpui-text: #18181b;
+	--wpui-muted: #71717a;
+	--wpui-subtle: #a1a1aa;
+	--wpui-border: #e4e4e7;
+	--wpui-border-soft: #f0f0f2;
+	--wpui-bg: #fff;
+	--wpui-bg-subtle: #f8f8fa;
+	--wpui-hover: rgb(24 24 27 / .05);
+	--wpui-field-bg: #fff;
+	--wpui-track: #e4e4e7;
+	--wpui-danger: #e11d48;
+	--wpui-success: #16a34a;
+	--wpui-warning: #d97706;
+	--wpui-info: #2563eb;
+	--wpui-radius: 12px;
+	--wpui-radius-sm: 8px;
+	--wpui-control-h: 38px;
+	--wpui-gap: 16px;
+	--wpui-shadow-xs: 0 1px 2px rgb(16 24 40 / .05);
+	--wpui-shadow-sm: 0 1px 3px rgb(16 24 40 / .06), 0 1px 2px rgb(16 24 40 / .04);
+	--wpui-shadow: 0 12px 32px -8px rgb(16 24 40 / .18), 0 4px 8px -4px rgb(16 24 40 / .08);
+	--wpui-focus: 0 0 0 3px var(--wpui-ring);
+	--wpui-sticky-top: calc(var(--wp-admin--admin-bar--height, 32px) + 16px);
+	--wpui-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+
+	font-family: var(--wpui-font);
+	font-size: 14px;
+	line-height: 1.6;
+	letter-spacing: -.003em;
+	color: var(--wpui-text);
+	box-sizing: border-box;
+}
+.wpui *, .wpui *::before, .wpui *::after { box-sizing: inherit; }
+
+/* Persian / Arabic. Bundle the font locally; never hot-link a CDN in wp-admin. */
+.wpui:lang(fa), .wpui:lang(ar) {
+	--wpui-font: "Vazirmatn", "Vazir", Tahoma, "Segoe UI", sans-serif;
+	line-height: 1.8;
+	letter-spacing: 0;
+}
+
+/* Accent from the user's admin color scheme (Users → Profile → Admin Color Scheme). */
+.wpui[data-accent="admin"] {
+	--wpui-primary: var(--wp-admin-theme-color, #2271b1);
+	--wpui-primary-hover: var(--wp-admin-theme-color-darker-10, #135e96);
+}
+
+/* Dark scheme */
+.wpui[data-scheme="dark"] {
+	--wpui-primary: #818cf8;
+	--wpui-primary-hover: #a5b4fc;
+	--wpui-on-primary: #111;
+	--wpui-text: #fafafa;
+	--wpui-muted: #a1a1aa;
+	--wpui-subtle: #71717a;
+	--wpui-border: #2e2e33;
+	--wpui-border-soft: #232327;
+	--wpui-bg: #18181b;
+	--wpui-bg-subtle: #1f1f23;
+	--wpui-hover: rgb(255 255 255 / .05);
+	--wpui-field-bg: #111113;
+	--wpui-track: #3f3f46;
+	--wpui-shadow-xs: none;
+	--wpui-shadow-sm: 0 0 0 1px rgb(255 255 255 / .02);
+	--wpui-shadow: 0 16px 40px -8px rgb(0 0 0 / .6);
+	color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+	.wpui[data-scheme="auto"] {
+		--wpui-primary: #818cf8;
+		--wpui-primary-hover: #a5b4fc;
+		--wpui-on-primary: #111;
+		--wpui-text: #fafafa;
+		--wpui-muted: #a1a1aa;
+		--wpui-subtle: #71717a;
+		--wpui-border: #2e2e33;
+		--wpui-border-soft: #232327;
+		--wpui-bg: #18181b;
+		--wpui-bg-subtle: #1f1f23;
+		--wpui-hover: rgb(255 255 255 / .05);
+		--wpui-field-bg: #111113;
+		--wpui-track: #3f3f46;
+		--wpui-shadow-xs: none;
+		--wpui-shadow-sm: 0 0 0 1px rgb(255 255 255 / .02);
+		--wpui-shadow: 0 16px 40px -8px rgb(0 0 0 / .6);
+		color-scheme: dark;
+	}
+}
+/* In dark, the plugin area becomes a dark panel inside the (light) wp-admin page. */
+.wpui[data-scheme="dark"] { background: #0c0c0e; padding: 16px 20px 24px; border-radius: 16px; margin-block-start: 12px; }
+@media (prefers-color-scheme: dark) {
+	.wpui[data-scheme="auto"] { background: #0c0c0e; padding: 16px 20px 24px; border-radius: 16px; margin-block-start: 12px; }
+}
+
+.wpui [hidden] { display: none !important; }
+.wpui a { color: var(--wpui-primary); }
+.wpui .wpui-sr-only {
+	position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+	overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+/* Icons that point "forward" (chevrons, arrows) must mirror in RTL. */
+[dir="rtl"] .wpui .wpui-flip { transform: scaleX(-1); }
+.wpui .wpui-icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@keyframes wpui-pop { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } } /* rtl-ok: vertical */
+@keyframes wpui-shimmer { from { background-position: 100% 50%; } to { background-position: 0 50%; } } /* rtl-ok: symmetric */
+
+/* =====================================================================
+   App shell: notices → plugin header → sidebar + content
+   ===================================================================== */
+
+/* Notices zone (top of the page, above the plugin header). Core and other
+   plugins' notices land just above it, after <hr class="wp-header-end">. */
+.wpui .wpui-notices { display: grid; gap: 10px; margin-block: 12px; }
+.wpui .wpui-notices:empty { display: none; }
+.wpui .wpui-notices > .wpui-notice { margin: 0; }
+
+/* Core notices on our screen (the kit CSS only loads on the plugin's pages). */
+.wpui-wrap > .notice, .wpui-wrap > div.updated, .wpui-wrap > div.error {
+	margin: 12px 0; border-radius: 10px; box-shadow: 0 1px 2px rgb(16 24 40 / .05); /* keep core's colored start border */
+}
+.wpui-wrap > hr.wp-header-end { margin: 0; border: 0; }
+
+/* Plugin header: logo + name + version + developer, actions on the end side. */
+.wpui .wpui-appbar {
+	display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
+	padding: 14px 18px; margin-block: 12px 20px;
+	background: var(--wpui-bg); border: 1px solid var(--wpui-border); border-radius: var(--wpui-radius); box-shadow: var(--wpui-shadow-sm);
+}
+.wpui .wpui-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.wpui .wpui-brand__logo {
+	display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 11px;
+	color: #fff; font-size: 15px; font-weight: 700; letter-spacing: -.02em;
+	background: linear-gradient(135deg, var(--wpui-primary), color-mix(in srgb, var(--wpui-primary) 55%, #ec4899));
+	box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), 0 2px 6px -1px color-mix(in srgb, var(--wpui-primary) 40%, transparent);
+}
+.wpui .wpui-brand__logo img, .wpui .wpui-brand__logo svg { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.wpui .wpui-brand__text { min-width: 0; }
+.wpui .wpui-brand__name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 0; font-size: 17px; font-weight: 650; letter-spacing: -.015em; line-height: 1.35; color: var(--wpui-text); }
+.wpui .wpui-brand__by { margin: 0; font-size: 13px; color: var(--wpui-muted); }
+.wpui .wpui-brand__by a { color: inherit; font-weight: 500; text-decoration: none; }
+.wpui .wpui-brand__by a:hover { color: var(--wpui-primary); text-decoration: underline; }
+.wpui .wpui-version { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.wpui .wpui-appbar__actions { margin-inline-start: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* Sidebar + content */
+.wpui .wpui-app { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 24px; align-items: start; }
+.wpui .wpui-app__content { min-width: 0; }
+.wpui .wpui-sidebar { position: sticky; top: var(--wpui-sticky-top); display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.wpui .wpui-sidenav { display: flex; flex-direction: column; gap: 2px; }
+.wpui .wpui-tabpanel { scroll-margin-top: var(--wpui-sticky-top); }
+.wpui .wpui-sidenav__group {
+	padding: 14px 12px 6px; font-size: 11.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--wpui-subtle);
+}
+.wpui .wpui-sidenav__group:first-child { padding-block-start: 0; }
+.wpui .wpui-sidenav__item {
+	display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; padding: 8px 12px;
+	font: inherit; font-weight: 500; text-align: start; text-decoration: none; color: var(--wpui-muted);
+	background: transparent; border: 0; border-radius: var(--wpui-radius-sm); cursor: pointer;
+	transition: background .15s, color .15s, box-shadow .15s;
+}
+.wpui .wpui-sidenav__item .wpui-icon { width: 18px; height: 18px; }
+.wpui .wpui-sidenav__item:hover { color: var(--wpui-text); background: var(--wpui-hover); }
+.wpui .wpui-sidenav__item[aria-selected="true"],
+.wpui .wpui-sidenav__item[aria-current="page"] {
+	color: var(--wpui-text); background: var(--wpui-bg); box-shadow: var(--wpui-shadow-sm), 0 0 0 1px var(--wpui-border);
+}
+.wpui .wpui-sidenav__item[aria-selected="true"] .wpui-icon,
+.wpui .wpui-sidenav__item[aria-current="page"] .wpui-icon { color: var(--wpui-primary); }
+.wpui .wpui-sidenav__item:focus-visible { outline: none; box-shadow: var(--wpui-focus); }
+.wpui .wpui-sidenav__count {
+	margin-inline-start: auto; min-width: 20px; padding: 0 6px; border-radius: 999px;
+	font-size: 11.5px; font-weight: 600; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums;
+	color: var(--wpui-muted); background: var(--wpui-bg-subtle); box-shadow: inset 0 0 0 1px var(--wpui-border);
+}
+.wpui .wpui-sidenav__footer {
+	padding: 14px; border-radius: var(--wpui-radius);
+	background: var(--wpui-primary-soft); border: 1px solid color-mix(in srgb, var(--wpui-primary) 20%, transparent); font-size: 13px;
+}
+.wpui .wpui-sidenav__footer strong { display: block; margin-block-end: 2px; }
+.wpui .wpui-sidenav__footer p { margin: 0 0 10px; color: var(--wpui-muted); }
+@media (max-width: 960px) {
+	.wpui .wpui-app { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+	.wpui .wpui-sidebar { position: static; }
+	.wpui .wpui-sidenav {
+		flex-direction: row; gap: 2px; padding: 4px; overflow-x: auto; scrollbar-width: none;
+		background: var(--wpui-bg-subtle); border: 1px solid var(--wpui-border); border-radius: 10px;
+	}
+	.wpui .wpui-sidenav__group, .wpui .wpui-sidenav__footer { display: none; }
+	.wpui .wpui-sidenav__item { flex: none; width: auto; white-space: nowrap; padding: 6px 12px; }
+}
+
+/* Section heading inside the content column */
+.wpui .wpui-page-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-block-end: 20px; }
+.wpui .wpui-page-head__text { min-width: 0; }
+.wpui .wpui-page-head h1, .wpui .wpui-page-head h2 { margin: 0; padding: 0; font-size: 21px; font-weight: 650; letter-spacing: -.02em; line-height: 1.35; color: var(--wpui-text); }
+.wpui .wpui-page-head p { margin: 4px 0 0; font-size: 14px; color: var(--wpui-muted); }
+.wpui .wpui-page-head__actions { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Simple single-screen header (no sidebar) */
+.wpui .wpui-header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-block: 16px 20px; }
+.wpui .wpui-header h1 { margin: 0; padding: 0; font-size: 24px; font-weight: 650; letter-spacing: -.02em; line-height: 1.3; }
+.wpui .wpui-header__sub { flex-basis: 100%; order: 3; margin: -6px 0 0; color: var(--wpui-muted); }
+.wpui .wpui-header__actions { margin-inline-start: auto; display: flex; gap: 8px; }
+
+/* =====================================================================
+   Layout primitives
+   ===================================================================== */
+.wpui .wpui-card {
+	background: var(--wpui-bg); border: 1px solid var(--wpui-border); border-radius: var(--wpui-radius);
+	box-shadow: var(--wpui-shadow-sm); margin-block-end: var(--wpui-gap);
+}
+.wpui .wpui-card__head { display: flex; align-items: center; gap: 12px; padding: 18px 22px; border-block-end: 1px solid var(--wpui-border-soft); }
+.wpui .wpui-card__head h2, .wpui .wpui-card__head h3 { margin: 0; padding: 0; font-size: 15px; font-weight: 600; color: var(--wpui-text); }
+.wpui .wpui-card__head p { margin: 2px 0 0; font-size: 13px; color: var(--wpui-muted); }
+.wpui .wpui-card__head > :last-child:not(:first-child) { margin-inline-start: auto; }
+.wpui .wpui-card__body { padding: 22px; }
+.wpui .wpui-card__body--flush { padding: 0; }
+.wpui .wpui-card__foot {
+	display: flex; gap: 8px; justify-content: flex-end; padding: 12px 22px;
+	border-block-start: 1px solid var(--wpui-border-soft); background: var(--wpui-bg-subtle);
+	border-end-start-radius: var(--wpui-radius); border-end-end-radius: var(--wpui-radius);
+}
+.wpui .wpui-grid { display: grid; gap: var(--wpui-gap); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.wpui .wpui-stack { display: flex; flex-direction: column; gap: 8px; }
+.wpui .wpui-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* =====================================================================
+   Buttons
+   ===================================================================== */
+.wpui .wpui-btn {
+	display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+	min-height: var(--wpui-control-h); margin: 0; padding: 0 14px;
+	font: inherit; font-weight: 550; line-height: 1; white-space: nowrap; text-decoration: none;
+	color: var(--wpui-text); background: var(--wpui-bg);
+	border: 1px solid var(--wpui-border); border-radius: var(--wpui-radius-sm); box-shadow: var(--wpui-shadow-xs);
+	cursor: pointer; transition: background .15s, color .15s, border-color .15s, box-shadow .15s, transform .05s;
+}
+.wpui .wpui-btn:hover { color: var(--wpui-text); background: var(--wpui-bg-subtle); }
+.wpui .wpui-btn:active { transform: translateY(1px); } /* rtl-ok: vertical */
+.wpui .wpui-btn:focus-visible { outline: none; box-shadow: var(--wpui-focus); }
+.wpui .wpui-btn--primary {
+	color: var(--wpui-on-primary); background: var(--wpui-primary); border-color: transparent;
+	box-shadow: inset 0 1px 0 rgb(255 255 255 / .15), 0 1px 2px rgb(16 24 40 / .12);
+}
+.wpui .wpui-btn--primary:hover { color: var(--wpui-on-primary); background: var(--wpui-primary-hover); }
+.wpui .wpui-btn--danger { color: var(--wpui-danger); }
+.wpui .wpui-btn--danger:hover { color: var(--wpui-danger); background: color-mix(in srgb, var(--wpui-danger) 8%, transparent); }
+.wpui .wpui-btn--ghost { color: var(--wpui-muted); background: transparent; border-color: transparent; box-shadow: none; }
+.wpui .wpui-btn--ghost:hover { color: var(--wpui-text); background: var(--wpui-hover); }
+.wpui .wpui-btn--sm { min-height: 30px; padding: 0 10px; font-size: 13px; }
+.wpui .wpui-btn--icon { padding: 0; width: var(--wpui-control-h); }
+.wpui .wpui-btn--sm.wpui-btn--icon { width: 30px; }
+.wpui .wpui-btn:disabled, .wpui .wpui-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; pointer-events: none; }
+
+/* =====================================================================
+   Form fields
+   ===================================================================== */
+.wpui .wpui-field { display: grid; gap: 6px; margin-block-end: 20px; }
+.wpui .wpui-field:last-child { margin-block-end: 0; }
+.wpui .wpui-label { font-weight: 550; font-size: 13.5px; color: var(--wpui-text); }
+.wpui .wpui-label small { display: block; font-weight: 400; font-size: 13px; color: var(--wpui-muted); }
+.wpui .wpui-label .wpui-required { color: var(--wpui-danger); margin-inline-start: 2px; }
+.wpui .wpui-help { display: block; margin: 0; font-size: 13px; color: var(--wpui-muted); }
+.wpui .wpui-error-text { margin: 0; font-size: 13px; color: var(--wpui-danger); }
+
+/* Settings row: label column + control column, divided rows (stacks on mobile). */
+.wpui .wpui-field--row {
+	grid-template-columns: minmax(160px, 240px) 1fr; align-items: start; column-gap: 32px;
+	margin: 0; padding-block: 18px; border-block-end: 1px solid var(--wpui-border-soft);
+}
+.wpui .wpui-field--row:first-child { padding-block-start: 0; }
+.wpui .wpui-field--row:last-child { padding-block-end: 0; border-block-end: 0; }
+.wpui .wpui-field--row > .wpui-label { padding-block-start: 8px; }
+.wpui .wpui-field--row > .wpui-control { display: grid; gap: 6px; min-width: 0; }
+@media (max-width: 782px) {
+	.wpui .wpui-field--row { grid-template-columns: 1fr; row-gap: 8px; }
+	.wpui .wpui-field--row > .wpui-label { padding-block-start: 0; }
+}
+
+.wpui .wpui-input,
+.wpui .wpui-select,
+.wpui .wpui-textarea {
+	width: 100%; max-width: 100%; min-height: var(--wpui-control-h); margin: 0;
+	padding: 6px 12px; font: inherit; line-height: 1.5; color: var(--wpui-text);
+	background-color: var(--wpui-field-bg); border: 1px solid var(--wpui-border); border-radius: var(--wpui-radius-sm);
+	box-shadow: var(--wpui-shadow-xs); transition: border-color .15s, box-shadow .15s;
+}
+.wpui .wpui-input::placeholder, .wpui .wpui-textarea::placeholder { color: var(--wpui-subtle); }
+.wpui .wpui-textarea { min-height: 96px; resize: vertical; }
+.wpui .wpui-input:focus, .wpui .wpui-select:focus, .wpui .wpui-textarea:focus {
+	outline: none; border-color: var(--wpui-primary); box-shadow: var(--wpui-focus);
+}
+.wpui .wpui-input[aria-invalid="true"], .wpui .wpui-select[aria-invalid="true"], .wpui .wpui-textarea[aria-invalid="true"] {
+	border-color: var(--wpui-danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--wpui-danger) 15%, transparent);
+}
+.wpui .wpui-input:disabled, .wpui .wpui-select:disabled, .wpui .wpui-textarea:disabled { background: var(--wpui-bg-subtle); color: var(--wpui-muted); cursor: not-allowed; }
+/* Values that are always LTR (URLs, emails, API keys, code) inside an RTL page. */
+.wpui .wpui-ltr { direction: ltr; text-align: start; }
+[dir="rtl"] .wpui .wpui-ltr { text-align: end; }
+.wpui .wpui-input--sm { max-width: 120px; }
+.wpui .wpui-input--md { max-width: 340px; }
+
+/* Native select with a direction-aware chevron. */
+.wpui .wpui-select {
+	appearance: none; -webkit-appearance: none; cursor: pointer; padding-inline-end: 34px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat; background-size: 16px; background-position: right 10px center; /* rtl-ok: overridden below */
+}
+[dir="rtl"] .wpui .wpui-select { background-position: left 10px center; } /* rtl-ok */
+.wpui select.wpui-select[multiple] { background-image: none; padding-inline-end: 12px; min-height: 120px; }
+
+/* Input with prefix/suffix (e.g. "px", "%", currency). */
+.wpui .wpui-input-group { display: flex; align-items: stretch; max-width: 100%; }
+.wpui .wpui-input-group > .wpui-input { flex: 1; min-width: 0; border-radius: 0; }
+.wpui .wpui-input-group > :first-child { border-start-start-radius: var(--wpui-radius-sm); border-end-start-radius: var(--wpui-radius-sm); }
+.wpui .wpui-input-group > :last-child { border-start-end-radius: var(--wpui-radius-sm); border-end-end-radius: var(--wpui-radius-sm); }
+.wpui .wpui-input-group__addon {
+	display: flex; align-items: center; padding: 0 12px; color: var(--wpui-muted);
+	background: var(--wpui-bg-subtle); border: 1px solid var(--wpui-border);
+}
+.wpui .wpui-input-group__addon:first-child { border-inline-end: 0; }
+.wpui .wpui-input-group__addon:last-child { border-inline-start: 0; }
+
+/* Checkbox & radio: native controls, recolored. */
+.wpui .wpui-check { display: inline-flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+.wpui .wpui-check input[type="checkbox"], .wpui .wpui-check input[type="radio"] { margin: 0; margin-block-start: .3em; accent-color: var(--wpui-primary); }
+.wpui .wpui-choices { display: grid; gap: 8px; }
+.wpui .wpui-choices--inline { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+/* ---------- Toggle switch ----------
+   <input type="checkbox" role="switch" class="wpui-switch">
+   inset-inline-start makes the knob slide the right way in RTL. */
+.wpui input[type="checkbox"].wpui-switch {
+	appearance: none; -webkit-appearance: none; position: relative; flex: none;
+	width: 36px; height: 20px; min-width: 36px; margin: 0; padding: 0;
+	background: var(--wpui-track); border: 0; border-radius: 999px; box-shadow: none;
+	cursor: pointer; transition: background .2s; vertical-align: middle;
+}
+.wpui input[type="checkbox"].wpui-switch::before {
+	content: ""; position: absolute; inset-block-start: 2px; inset-inline-start: 2px;
+	width: 16px; height: 16px; margin: 0; border-radius: 50%; background: #fff;
+	box-shadow: 0 1px 3px rgb(0 0 0 / .2), 0 1px 2px rgb(0 0 0 / .1);
+	transition: inset-inline-start .2s cubic-bezier(.4, 0, .2, 1);
+}
+.wpui input[type="checkbox"].wpui-switch:checked { background: var(--wpui-primary); }
+.wpui input[type="checkbox"].wpui-switch:checked::before { content: ""; inset-inline-start: 18px; width: 16px; height: 16px; margin: 0; float: none; }
+.wpui input[type="checkbox"].wpui-switch:focus-visible { outline: none; box-shadow: var(--wpui-focus); }
+.wpui input[type="checkbox"].wpui-switch:disabled { opacity: .45; cursor: not-allowed; }
+.wpui .wpui-switch-label { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.wpui .wpui-switch-row {
+	display: flex; align-items: center; justify-content: space-between; gap: 16px;
+	padding-block: 14px; border-block-end: 1px solid var(--wpui-border-soft);
+}
+.wpui .wpui-switch-row:first-child { padding-block-start: 0; }
+.wpui .wpui-switch-row:last-child { padding-block-end: 0; border-block-end: 0; }
+.wpui .wpui-switch-row label { cursor: pointer; }
+.wpui .wpui-switch-row strong { display: block; font-weight: 550; }
+
+/* ---------- Segmented control ---------- */
+.wpui .wpui-segmented {
+	display: inline-flex; justify-self: start; width: max-content; max-width: 100%; padding: 3px; gap: 2px;
+	background: var(--wpui-bg-subtle); border: 1px solid var(--wpui-border); border-radius: 10px;
+}
+.wpui .wpui-segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.wpui .wpui-segmented label {
+	padding: 5px 14px; border-radius: 7px; cursor: pointer; color: var(--wpui-muted); font-weight: 500;
+	transition: background .15s, color .15s;
+}
+.wpui .wpui-segmented label:hover { color: var(--wpui-text); }
+.wpui .wpui-segmented input:checked + label { color: var(--wpui-text); background: var(--wpui-bg); box-shadow: var(--wpui-shadow-sm), 0 0 0 1px var(--wpui-border); }
+.wpui .wpui-segmented input:focus-visible + label { box-shadow: var(--wpui-focus); }
+
+/* ---------- Multi-select (enhanced <select multiple>, see wpui.js) ---------- */
+.wpui .wpui-ms { position: relative; width: 100%; }
+.wpui .wpui-ms__control {
+	display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+	min-height: var(--wpui-control-h); padding: 4px 8px; padding-inline-end: 34px;
+	background: var(--wpui-field-bg); border: 1px solid var(--wpui-border); border-radius: var(--wpui-radius-sm);
+	box-shadow: var(--wpui-shadow-xs); cursor: text; transition: border-color .15s, box-shadow .15s;
+}
+.wpui .wpui-ms.is-open .wpui-ms__control, .wpui .wpui-ms__control:focus-within { border-color: var(--wpui-primary); box-shadow: var(--wpui-focus); }
+.wpui .wpui-ms__toggle {
+	position: absolute; inset-block-start: 0; inset-inline-end: 0; width: 34px; height: var(--wpui-control-h);
+	display: flex; align-items: center; justify-content: center;
+	background: none; border: 0; color: var(--wpui-muted); cursor: pointer; padding: 0;
+}
+.wpui .wpui-ms__toggle svg { transition: transform .15s; }
+.wpui .wpui-ms.is-open .wpui-ms__toggle svg { transform: rotate(180deg); }
+.wpui input.wpui-ms__search {
+	flex: 1 1 80px; min-width: 80px; min-height: 26px; margin: 0; padding: 0 4px;
+	font: inherit; color: var(--wpui-text); border: 0; outline: none; background: transparent; box-shadow: none;
+}
+.wpui input.wpui-ms__search::placeholder { color: var(--wpui-subtle); }
+.wpui input.wpui-ms__search:focus { box-shadow: none; border: 0; }
+.wpui .wpui-chip {
+	display: inline-flex; align-items: center; gap: 2px; max-width: 100%;
+	padding-block: 0; padding-inline: 8px 2px; font-size: 13px; font-weight: 500; line-height: 24px;
+	color: var(--wpui-text); background: var(--wpui-bg-subtle); border: 1px solid var(--wpui-border); border-radius: 6px;
+}
+.wpui .wpui-chip__remove {
+	display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0;
+	border: 0; border-radius: 4px; background: none; color: var(--wpui-muted); cursor: pointer; font-size: 15px; line-height: 1;
+}
+.wpui .wpui-chip__remove:hover { color: var(--wpui-text); background: var(--wpui-hover); }
+.wpui .wpui-ms__list {
+	position: absolute; z-index: 100; inset-inline: 0; inset-block-start: calc(100% + 6px);
+	max-height: 260px; overflow-y: auto; margin: 0; padding: 6px; list-style: none;
+	background: var(--wpui-bg); border: 1px solid var(--wpui-border); border-radius: 10px; box-shadow: var(--wpui-shadow);
+	animation: wpui-pop .14s ease-out;
+}
+.wpui .wpui-ms__option { display: flex; align-items: center; gap: 8px; margin: 0; padding: 7px 8px; border-radius: 6px; cursor: pointer; }
+.wpui .wpui-ms__option::before {
+	content: ""; flex: none; width: 16px; height: 16px; border: 1px solid var(--wpui-border); border-radius: 4px;
+	background: var(--wpui-field-bg) center / 12px no-repeat;
+}
+.wpui .wpui-ms__option[aria-selected="true"]::before {
+	background-color: var(--wpui-primary); border-color: var(--wpui-primary);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");
+}
+.wpui .wpui-ms__option.is-active { background: var(--wpui-hover); }
+.wpui .wpui-ms__option[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.wpui .wpui-ms__group { padding: 8px 8px 4px; font-size: 12px; font-weight: 600; color: var(--wpui-subtle); }
+.wpui .wpui-ms__empty { padding: 8px; color: var(--wpui-muted); }
+.wpui .wpui-ms__actions { display: flex; justify-content: space-between; gap: 8px; padding: 2px 2px 6px; margin-block-end: 4px; border-block-end: 1px solid var(--wpui-border-soft); }
+.wpui .wpui-ms__actions button { background: none; border: 0; padding: 2px 6px; color: var(--wpui-primary); cursor: pointer; font: inherit; font-size: 13px; font-weight: 500; border-radius: 4px; }
+.wpui .wpui-ms__actions button:hover { background: var(--wpui-primary-soft); }
+
+/* ---------- Tabs (horizontal). Default: underline. --pills: segmented look. ---------- */
+.wpui .wpui-tabs {
+	display: flex; gap: 4px; margin: 0 0 20px; padding: 0; border-block-end: 1px solid var(--wpui-border);
+	overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+}
+.wpui .wpui-tab {
+	position: relative; padding: 10px 12px; margin: 0; font: inherit; font-weight: 500; white-space: nowrap;
+	color: var(--wpui-muted); background: none; border: 0; cursor: pointer; transition: color .15s;
+}
+.wpui .wpui-tab:hover { color: var(--wpui-text); }
+.wpui .wpui-tab[aria-selected="true"] { color: var(--wpui-text); }
+.wpui .wpui-tab[aria-selected="true"]::after {
+	content: ""; position: absolute; inset-inline: 8px; inset-block-end: 0; height: 2px; background: var(--wpui-primary); border-radius: 2px;
+}
+.wpui .wpui-tab:focus-visible { outline: none; box-shadow: inset var(--wpui-focus); border-radius: 6px; }
+.wpui .wpui-tabs--pills {
+	display: inline-flex; max-width: 100%; gap: 2px; padding: 4px;
+	background: var(--wpui-bg-subtle); border: 1px solid var(--wpui-border); border-radius: 10px;
+}
+.wpui .wpui-tabs--pills .wpui-tab { padding: 6px 14px; border-radius: 7px; transition: background .15s, color .15s; }
+.wpui .wpui-tabs--pills .wpui-tab[aria-selected="true"] { background: var(--wpui-bg); box-shadow: var(--wpui-shadow-sm), 0 0 0 1px var(--wpui-border); }
+.wpui .wpui-tabs--pills .wpui-tab[aria-selected="true"]::after { content: none; }
+.wpui .wpui-tabpanel:focus-visible { outline: none; }
+
+/* =====================================================================
+   Feedback: notices, badges, toasts, save bar, skeleton, empty state
+   ===================================================================== */
+.wpui .wpui-notice {
+	--tone: var(--wpui-info);
+	display: flex; align-items: center; gap: 10px; margin-block-end: var(--wpui-gap); padding: 12px 14px;
+	color: var(--wpui-text); background: color-mix(in srgb, var(--tone) 7%, var(--wpui-bg));
+	border: 1px solid color-mix(in srgb, var(--tone) 25%, transparent); border-radius: 10px;
+}
+.wpui .wpui-notice p { margin: 0; flex: 1; font-size: 14px; }
+.wpui .wpui-notice--success { --tone: var(--wpui-success); }
+.wpui .wpui-notice--warning { --tone: var(--wpui-warning); }
+.wpui .wpui-notice--error { --tone: var(--wpui-danger); }
+.wpui .wpui-notice__icon { flex: none; width: 20px; height: 20px; color: var(--tone); }
+.wpui .wpui-notice__close { flex: none; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; font-size: 18px; line-height: 1; color: var(--wpui-muted); background: none; border: 0; border-radius: 6px; cursor: pointer; }
+.wpui .wpui-notice__close:hover { color: var(--wpui-text); background: var(--wpui-hover); }
+
+.wpui .wpui-badge {
+	display: inline-flex; align-items: center; gap: 5px; padding: 0 8px; font-size: 12px; font-weight: 550; line-height: 22px;
+	white-space: nowrap; border-radius: 6px; color: var(--wpui-muted);
+	background: color-mix(in srgb, currentColor 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent);
+}
+.wpui .wpui-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.wpui .wpui-badge--plain::before { content: none; }
+.wpui .wpui-badge--success { color: var(--wpui-success); }
+.wpui .wpui-badge--warning { color: var(--wpui-warning); }
+.wpui .wpui-badge--danger { color: var(--wpui-danger); }
+.wpui .wpui-badge--info { color: var(--wpui-info); }
+.wpui .wpui-badge--primary { color: var(--wpui-primary); }
+
+.wpui .wpui-toasts { position: fixed; z-index: 100000; inset-block-end: 24px; inset-inline-end: 24px; display: grid; gap: 8px; max-width: calc(100vw - 48px); }
+.wpui .wpui-toast {
+	display: flex; align-items: center; gap: 10px; min-width: 260px; padding: 12px 14px;
+	color: #fafafa; background: #18181b; border-radius: 10px; box-shadow: var(--wpui-shadow);
+	animation: wpui-pop .2s ease-out;
+}
+.wpui[data-scheme="dark"] .wpui-toast { color: #18181b; background: #fafafa; }
+.wpui .wpui-toast .wpui-icon { width: 18px; height: 18px; color: #4ade80; }
+.wpui .wpui-toast--error .wpui-icon { color: #fb7185; }
+.wpui .wpui-toast--info .wpui-icon { color: #60a5fa; }
+.wpui .wpui-toast.is-leaving { opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; } /* rtl-ok: vertical */
+
+.wpui .wpui-savebar {
+	position: sticky; inset-block-end: 16px; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+	margin-block-start: 16px; padding-block: 10px; padding-inline: 16px 10px;
+	background: var(--wpui-bg); border: 1px solid var(--wpui-border); border-radius: var(--wpui-radius); box-shadow: var(--wpui-shadow);
+	animation: wpui-pop .18s ease-out;
+}
+/* Hide the bar while the form's own sections are not on screen (sidebar moved elsewhere). */
+.wpui form:has(> .wpui-tabpanel):not(:has(> .wpui-tabpanel:not([hidden]))) > .wpui-savebar { display: none; }
+.wpui .wpui-savebar__text { margin-inline-end: auto; display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.wpui .wpui-savebar__text::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--wpui-warning); }
+
+.wpui .wpui-skeleton {
+	display: block; height: 12px; border-radius: 6px;
+	background: linear-gradient(90deg, var(--wpui-bg-subtle) 25%, var(--wpui-border) 37%, var(--wpui-bg-subtle) 63%) 0 0 / 400% 100%; /* rtl-ok: symmetric */
+	animation: wpui-shimmer 1.4s ease infinite;
+}
+
+.wpui .wpui-empty { padding: 48px 20px; text-align: center; color: var(--wpui-muted); }
+.wpui .wpui-empty__icon { display: inline-grid; place-items: center; width: 48px; height: 48px; margin-block-end: 12px; border-radius: 12px; color: var(--wpui-primary); background: var(--wpui-primary-soft); }
+.wpui .wpui-empty__icon .wpui-icon { width: 22px; height: 22px; }
+.wpui .wpui-empty h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; color: var(--wpui-text); }
+.wpui .wpui-empty p { margin: 0 0 16px; }
+
+/* =====================================================================
+   Data display: stats, avatars, toolbar, table, pagination
+   ===================================================================== */
+.wpui .wpui-stats { display: grid; gap: var(--wpui-gap); grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-block-end: var(--wpui-gap); }
+.wpui .wpui-stat { padding: 18px 20px; background: var(--wpui-bg); border: 1px solid var(--wpui-border); border-radius: var(--wpui-radius); box-shadow: var(--wpui-shadow-sm); }
+.wpui .wpui-stat__label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--wpui-muted); }
+.wpui .wpui-stat__value { margin-block: 6px 4px; font-size: 28px; font-weight: 650; letter-spacing: -.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.wpui .wpui-stat__delta { font-size: 12.5px; font-weight: 550; }
+.wpui .wpui-stat__delta.is-up { color: var(--wpui-success); }
+.wpui .wpui-stat__delta.is-down { color: var(--wpui-danger); }
+.wpui .wpui-stat__delta span { color: var(--wpui-muted); font-weight: 400; }
+
+.wpui .wpui-avatar {
+	--h: 230; display: inline-flex; align-items: center; justify-content: center; flex: none;
+	width: 32px; height: 32px; border-radius: 50%; font-size: 12px; font-weight: 600;
+	color: hsl(var(--h) 55% 35%); background: hsl(var(--h) 80% 94%);
+}
+.wpui[data-scheme="dark"] .wpui-avatar { color: hsl(var(--h) 80% 80%); background: hsl(var(--h) 35% 22%); }
+.wpui .wpui-avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.wpui .wpui-person { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+.wpui .wpui-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block-end: 12px; }
+.wpui .wpui-toolbar__end { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.wpui .wpui-toolbar .wpui-select, .wpui .wpui-toolbar .wpui-input { width: auto; }
+.wpui .wpui-toolbar .wpui-ms { width: 240px; }
+.wpui .wpui-search { position: relative; }
+.wpui .wpui-search .wpui-icon { position: absolute; inset-block-start: 50%; inset-inline-start: 11px; transform: translateY(-50%); color: var(--wpui-subtle); pointer-events: none; } /* rtl-ok: vertical */
+.wpui .wpui-search .wpui-input { padding-inline-start: 34px; width: 260px; }
+.wpui .wpui-bulkbar {
+	display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; margin-block-end: 12px;
+	background: var(--wpui-primary-soft); border: 1px solid color-mix(in srgb, var(--wpui-primary) 20%, transparent); border-radius: 10px;
+}
+
+.wpui .wpui-table-wrap {
+	position: relative; overflow-x: auto; background: var(--wpui-bg);
+	border: 1px solid var(--wpui-border); border-radius: var(--wpui-radius); box-shadow: var(--wpui-shadow-sm);
+}
+.wpui .wpui-table-wrap--scroll { max-height: 520px; overflow: auto; }
+.wpui .wpui-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.wpui .wpui-table th, .wpui .wpui-table td { padding: 12px 16px; text-align: start; vertical-align: middle; border-block-end: 1px solid var(--wpui-border-soft); }
+.wpui .wpui-table thead th {
+	position: sticky; top: 0; z-index: 1; white-space: nowrap;
+	font-size: 12px; font-weight: 550; letter-spacing: .02em; color: var(--wpui-muted);
+	background: var(--wpui-bg-subtle); border-block-end: 1px solid var(--wpui-border);
+}
+.wpui .wpui-table tbody tr { transition: background .12s; }
+.wpui .wpui-table tbody tr:last-child td { border-block-end: 0; }
+.wpui .wpui-table tbody tr:hover { background: var(--wpui-bg-subtle); }
+.wpui .wpui-table tbody tr.is-selected { background: var(--wpui-primary-soft); }
+.wpui .wpui-table .wpui-col-check { width: 1%; padding-inline-end: 0; }
+.wpui .wpui-table .wpui-col-check input { margin: 0; accent-color: var(--wpui-primary); }
+.wpui .wpui-table .wpui-num { text-align: end; font-variant-numeric: tabular-nums; }
+.wpui .wpui-table .wpui-col-actions { width: 1%; white-space: nowrap; text-align: end; }
+.wpui .wpui-table__title { font-weight: 550; color: var(--wpui-text); text-decoration: none; }
+.wpui a.wpui-table__title:hover { color: var(--wpui-primary); }
+.wpui .wpui-table__sub { display: block; font-size: 13px; color: var(--wpui-muted); }
+.wpui .wpui-sort { display: inline-flex; align-items: center; gap: 6px; padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.wpui .wpui-sort:hover { color: var(--wpui-text); }
+.wpui .wpui-sort::after { content: "↕"; opacity: 0; font-size: 12px; transition: opacity .15s; }
+.wpui .wpui-sort:hover::after { opacity: .5; }
+.wpui th[aria-sort="ascending"] .wpui-sort::after { content: "↑"; opacity: 1; }
+.wpui th[aria-sort="descending"] .wpui-sort::after { content: "↓"; opacity: 1; }
+.wpui .wpui-table__empty td { padding: 48px 16px; text-align: center; color: var(--wpui-muted); }
+
+/* Stacked rows on small screens: add data-label to each <td>. */
+@media (max-width: 640px) {
+	.wpui .wpui-table--stack thead { display: none; }
+	.wpui .wpui-table--stack tr { display: block; padding: 8px 0; border-block-end: 1px solid var(--wpui-border-soft); }
+	.wpui .wpui-table--stack td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 6px 16px; text-align: end; }
+	.wpui .wpui-table--stack td::before { content: attr(data-label); font-weight: 550; color: var(--wpui-muted); text-align: start; }
+	.wpui .wpui-table--stack td.wpui-col-check::before, .wpui .wpui-table--stack td.wpui-col-actions::before { content: none; }
+	.wpui .wpui-table--stack .wpui-col-actions, .wpui .wpui-table--stack .wpui-num { width: auto; }
+}
+
+.wpui .wpui-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-block-start: 14px; color: var(--wpui-muted); font-size: 13px; }
+.wpui .wpui-pagination__info { margin-inline-end: auto; }
+.wpui .wpui-pagination__size { display: inline-flex; align-items: center; gap: 6px; }
+.wpui .wpui-pagination__size .wpui-select { width: auto; min-height: 32px; padding-block: 2px; }
+.wpui .wpui-pages { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.wpui .wpui-page,
+.wpui .wpui-pages .page-numbers {
+	display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; padding: 0 8px;
+	font: inherit; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--wpui-muted); text-decoration: none;
+	background: transparent; border: 1px solid transparent; border-radius: 8px; cursor: pointer; transition: background .15s, color .15s;
+}
+.wpui .wpui-page:hover, .wpui .wpui-pages a.page-numbers:hover { color: var(--wpui-text); background: var(--wpui-hover); }
+.wpui .wpui-page[aria-current="page"], .wpui .wpui-pages .page-numbers.current {
+	color: var(--wpui-text); background: var(--wpui-bg); border-color: var(--wpui-border); box-shadow: var(--wpui-shadow-sm);
+}
+.wpui .wpui-page:disabled, .wpui .wpui-page[aria-disabled="true"] { opacity: .35; cursor: default; pointer-events: none; }
+.wpui .wpui-page--gap, .wpui .wpui-pages .page-numbers.dots { cursor: default; background: none; }
+
+/* ---------- Modal (native <dialog>) ---------- */
+.wpui dialog.wpui-modal {
+	width: min(520px, calc(100vw - 32px)); padding: 0; color: var(--wpui-text); background: var(--wpui-bg);
+	border: 1px solid var(--wpui-border); border-radius: 14px; box-shadow: var(--wpui-shadow);
+}
+.wpui dialog.wpui-modal[open] { animation: wpui-pop .18s ease-out; }
+.wpui dialog.wpui-modal::backdrop { background: rgb(9 9 11 / .45); backdrop-filter: blur(2px); }
+.wpui .wpui-modal__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 22px 0; }
+.wpui .wpui-modal__head h2 { margin: 0; padding: 0; font-size: 16px; font-weight: 600; color: var(--wpui-text); }
+.wpui .wpui-modal__body { padding: 8px 22px 20px; color: var(--wpui-muted); }
+.wpui .wpui-modal__body p { margin: 0; }
+.wpui .wpui-modal__foot { display: flex; justify-content: flex-end; gap: 8px; padding: 0 22px 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+	.wpui *, .wpui *::before, .wpui *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WPUI Components</title>
+<!-- Demo only. In a plugin, bundle Vazirmatn locally instead of loading it from Google. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="../assets/wpui.css">
+</head>
+<body>
+<div class="demo-bar">
+	<strong data-fa="کیت رابط ادمین">WPUI Kit</strong>
+	<span class="demo-links"><a href="app.html" data-fa="صفحات افزونه">Plugin app</a> · <a href="index.html" data-fa="اجزا">Components</a></span>
+	<div class="demo-lang" role="group" aria-label="Language">
+		<button type="button" data-demo-lang="en" aria-pressed="true">English</button>
+		<button type="button" data-demo-lang="fa" aria-pressed="false">فارسی</button>
+	</div>
+</div>
+<div class="demo-shell">
+<nav class="demo-menu" aria-label="Admin menu">
+	<a href="app.html" data-fa="صفحات افزونه">Plugin app</a>
+	<a href="index.html" aria-current="page" data-fa="اجزا">Components</a>
+</nav>
+<main class="demo-main">
+<div class="wpui">
+
+	<header class="wpui-header">
+		<h1 data-fa="اجزای رابط کاربری">UI components</h1>
+		<div class="wpui-header__actions">
+			<button type="button" class="wpui-btn" data-wpui-open="demo-modal"><span data-fa="باز کردن مودال">Open modal</span></button>
+			<a class="wpui-btn wpui-btn--primary" href="app.html"><span data-fa="مشاهده صفحات افزونه">See plugin app</span></a>
+		</div>
+	</header>
+
+	<!-- Notices -->
+	<h2 class="demo-h" data-fa="اعلان‌ها">Notices</h2>
+	<div class="wpui-notice wpui-notice--success" role="status">
+		<p data-fa="تنظیمات با موفقیت ذخیره شد.">Settings saved successfully.</p>
+		<button type="button" class="wpui-notice__close" aria-label="Dismiss" data-fa-aria-label="بستن">×</button>
+	</div>
+	<div class="wpui-notice wpui-notice--warning"><p data-fa="کلید API تا ۷ روز دیگر منقضی می‌شود.">Your API key expires in 7 days.</p></div>
+	<div class="wpui-notice wpui-notice--error" role="alert"><p data-fa="اتصال به سرور برقرار نشد. دوباره تلاش کنید.">Could not connect to the server. Please try again.</p></div>
+
+	<!-- Buttons + badges -->
+	<h2 class="demo-h" data-fa="دکمه‌ها و نشان‌ها">Buttons &amp; badges</h2>
+	<div class="wpui-card"><div class="wpui-card__body wpui-stack">
+		<div class="wpui-row">
+			<button type="button" class="wpui-btn wpui-btn--primary"><span data-fa="ذخیره تغییرات">Save changes</span></button>
+			<button type="button" class="wpui-btn"><span data-fa="پیش‌نمایش">Preview</span></button>
+			<button type="button" class="wpui-btn wpui-btn--ghost"><span data-fa="انصراف">Cancel</span></button>
+			<button type="button" class="wpui-btn wpui-btn--danger"><span data-fa="حذف">Delete</span></button>
+			<button type="button" class="wpui-btn wpui-btn--sm"><span data-fa="کوچک">Small</span></button>
+			<button type="button" class="wpui-btn" disabled><span data-fa="غیرفعال">Disabled</span></button>
+			<button type="button" class="wpui-btn wpui-btn--icon" aria-label="Next" data-fa-aria-label="بعدی">
+				<svg class="wpui-icon wpui-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+			</button>
+		</div>
+		<div class="wpui-row">
+			<span class="wpui-badge wpui-badge--success" data-fa="فعال">Active</span>
+			<span class="wpui-badge wpui-badge--warning" data-fa="در انتظار">Pending</span>
+			<span class="wpui-badge wpui-badge--danger" data-fa="ناموفق">Failed</span>
+			<span class="wpui-badge wpui-badge--info" data-fa="پیش‌نویس">Draft</span>
+			<span class="wpui-badge" data-fa="بایگانی">Archived</span>
+		</div>
+	</div></div>
+
+	<!-- Fields -->
+	<h2 class="demo-h" data-fa="فیلدهای فرم">Form fields</h2>
+	<div class="wpui-grid">
+		<section class="wpui-card">
+			<div class="wpui-card__head"><h2 data-fa="ورودی‌های متنی">Text inputs</h2></div>
+			<div class="wpui-card__body">
+				<div class="wpui-field">
+					<label class="wpui-label" for="f-name"><span data-fa="نام فروشگاه">Store name</span><span class="wpui-required" aria-hidden="true">*</span></label>
+					<input class="wpui-input" id="f-name" type="text" required value="" placeholder="My store" data-fa-placeholder="فروشگاه من">
+				</div>
+				<div class="wpui-field">
+					<label class="wpui-label" for="f-url" data-fa="آدرس وب‌هوک">Webhook URL</label>
+					<input class="wpui-input wpui-ltr" id="f-url" type="url" dir="ltr" value="https://example.com/hook" aria-describedby="f-url-help">
+					<p class="wpui-help" id="f-url-help" data-fa="آدرس‌ها، ایمیل‌ها و کلیدها همیشه چپ‌به‌راست نمایش داده می‌شوند.">URLs, emails and keys always stay left-to-right.</p>
+				</div>
+				<div class="wpui-field">
+					<label class="wpui-label" for="f-limit" data-fa="محدودیت آپلود">Upload limit</label>
+					<div class="wpui-input-group" style="max-width:220px">
+						<input class="wpui-input" id="f-limit" type="number" min="1" value="20">
+						<span class="wpui-input-group__addon" data-fa="مگابایت">MB</span>
+					</div>
+				</div>
+				<div class="wpui-field">
+					<label class="wpui-label" for="f-email" data-fa="ایمیل مدیر">Admin email</label>
+					<input class="wpui-input wpui-ltr" id="f-email" type="email" dir="ltr" value="admin@" aria-invalid="true" aria-describedby="f-email-err">
+					<p class="wpui-error-text" id="f-email-err" data-fa="یک آدرس ایمیل معتبر وارد کنید.">Enter a valid email address.</p>
+				</div>
+				<div class="wpui-field">
+					<label class="wpui-label" for="f-note" data-fa="یادداشت">Note</label>
+					<textarea class="wpui-textarea" id="f-note" rows="3" placeholder="Optional…" data-fa-placeholder="اختیاری…"></textarea>
+				</div>
+			</div>
+		</section>
+
+		<section class="wpui-card">
+			<div class="wpui-card__head"><h2 data-fa="انتخاب‌ها">Selects</h2></div>
+			<div class="wpui-card__body">
+				<div class="wpui-field">
+					<label class="wpui-label" for="f-mode" data-fa="حالت نمایش">Display mode</label>
+					<select class="wpui-select" id="f-mode">
+						<option data-fa="خودکار">Automatic</option>
+						<option data-fa="همیشه">Always</option>
+						<option data-fa="هرگز">Never</option>
+					</select>
+				</div>
+				<div class="wpui-field">
+					<label class="wpui-label" for="f-roles" data-fa="نقش‌های مجاز">Allowed roles</label>
+					<select class="wpui-multiselect" id="f-roles" name="roles[]" multiple data-actions data-placeholder="Choose roles…" data-fa-data-placeholder="نقش‌ها را انتخاب کنید…" aria-describedby="f-roles-help">
+						<option value="administrator" selected data-fa="مدیر کل">Administrator</option>
+						<option value="editor" selected data-fa="ویرایشگر">Editor</option>
+						<option value="author" data-fa="نویسنده">Author</option>
+						<option value="contributor" data-fa="مشارکت‌کننده">Contributor</option>
+						<option value="subscriber" data-fa="مشترک">Subscriber</option>
+						<option value="shop_manager" data-fa="مدیر فروشگاه">Shop manager</option>
+						<option value="customer" data-fa="مشتری">Customer</option>
+					</select>
+					<p class="wpui-help" id="f-roles-help" data-fa="تایپ کنید تا فیلتر شود؛ با Backspace آخرین مورد حذف می‌شود.">Type to filter; Backspace removes the last item.</p>
+				</div>
+				<div class="wpui-field">
+					<label class="wpui-label" for="f-types" data-fa="نوع محتوا (حداکثر ۳)">Post types (max 3)</label>
+					<select class="wpui-multiselect" id="f-types" name="post_types[]" multiple data-max="3">
+						<optgroup label="Core" data-fa-label="هسته">
+							<option value="post" selected data-fa="نوشته">Post</option>
+							<option value="page" data-fa="برگه">Page</option>
+							<option value="attachment" disabled data-fa="رسانه (غیرفعال)">Media (disabled)</option>
+						</optgroup>
+						<optgroup label="WooCommerce" data-fa-label="ووکامرس">
+							<option value="product" data-fa="محصول">Product</option>
+							<option value="shop_order" data-fa="سفارش">Order</option>
+							<option value="shop_coupon" data-fa="کوپن">Coupon</option>
+						</optgroup>
+					</select>
+				</div>
+				<div class="wpui-field">
+					<span class="wpui-label" id="f-layout-l" data-fa="چیدمان">Layout</span>
+					<div class="wpui-segmented" role="radiogroup" aria-labelledby="f-layout-l">
+						<input type="radio" name="layout" id="lay-list" value="list" checked><label for="lay-list" data-fa="فهرست">List</label>
+						<input type="radio" name="layout" id="lay-grid" value="grid"><label for="lay-grid" data-fa="شبکه">Grid</label>
+						<input type="radio" name="layout" id="lay-card" value="card"><label for="lay-card" data-fa="کارت">Cards</label>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="wpui-card">
+			<div class="wpui-card__head"><h2 data-fa="سوییچ‌ها و گزینه‌ها">Switches &amp; choices</h2></div>
+			<div class="wpui-card__body">
+				<div class="wpui-switch-row">
+					<label for="s-cache"><strong data-fa="کش صفحات">Page cache</strong><span class="wpui-help" data-fa="صفحات را برای بازدیدکنندگان ناشناس ذخیره می‌کند.">Stores pages for anonymous visitors.</span></label>
+					<input type="checkbox" role="switch" class="wpui-switch" id="s-cache" name="cache" checked>
+				</div>
+				<div class="wpui-switch-row">
+					<label for="s-lazy"><strong data-fa="بارگذاری تنبل تصاویر">Lazy-load images</strong><span class="wpui-help" data-fa="تصاویر خارج از دید دیرتر بارگذاری می‌شوند.">Defers off-screen images.</span></label>
+					<input type="checkbox" role="switch" class="wpui-switch" id="s-lazy" name="lazy">
+				</div>
+				<div class="wpui-switch-row">
+					<label for="s-cdn"><strong data-fa="CDN (نیاز به لایسنس)">CDN (requires license)</strong></label>
+					<input type="checkbox" role="switch" class="wpui-switch" id="s-cdn" disabled>
+				</div>
+
+				<fieldset class="wpui-field" style="border:0;padding:0;margin-block-start:16px">
+					<legend class="wpui-label" data-fa="اعلان‌ها">Notifications</legend>
+					<div class="wpui-choices">
+						<label class="wpui-check"><input type="checkbox" checked> <span data-fa="ایمیل">Email</span></label>
+						<label class="wpui-check"><input type="checkbox"> <span data-fa="پیامک">SMS</span></label>
+						<label class="wpui-check"><input type="checkbox"> <span data-fa="تلگرام">Telegram</span></label>
+					</div>
+				</fieldset>
+				<fieldset class="wpui-field" style="border:0;padding:0">
+					<legend class="wpui-label" data-fa="زمان ارسال">Send time</legend>
+					<div class="wpui-choices wpui-choices--inline">
+						<label class="wpui-check"><input type="radio" name="when" checked> <span data-fa="فوری">Immediately</span></label>
+						<label class="wpui-check"><input type="radio" name="when"> <span data-fa="روزانه">Daily digest</span></label>
+						<label class="wpui-check"><input type="radio" name="when"> <span data-fa="هفتگی">Weekly</span></label>
+					</div>
+				</fieldset>
+			</div>
+		</section>
+	</div>
+
+	<!-- Tabs -->
+	<h2 class="demo-h" data-fa="زبانه‌ها">Tabs</h2>
+	<div class="wpui-card"><div class="wpui-card__body">
+		<div class="wpui-tabs" data-wpui-tabs aria-label="Demo tabs" data-fa-aria-label="زبانه‌های نمونه">
+			<button type="button" class="wpui-tab" id="t-1" aria-controls="p-1" data-fa="عمومی">General</button>
+			<button type="button" class="wpui-tab" id="t-2" aria-controls="p-2" data-fa="ظاهر">Appearance</button>
+			<button type="button" class="wpui-tab" id="t-3" aria-controls="p-3" data-fa="پیشرفته">Advanced</button>
+		</div>
+		<div class="wpui-tabpanel" id="p-1"><p data-fa="با کلیدهای جهت‌نما بین زبانه‌ها حرکت کنید؛ در حالت راست‌به‌چپ جهت‌ها برعکس می‌شوند.">Use the arrow keys to move between tabs; in RTL the arrows are mirrored.</p></div>
+		<div class="wpui-tabpanel" id="p-2"><p data-fa="محتوای زبانه ظاهر.">Appearance panel content.</p></div>
+		<div class="wpui-tabpanel" id="p-3"><p data-fa="محتوای زبانه پیشرفته.">Advanced panel content.</p></div>
+	</div></div>
+
+	<!-- Empty state -->
+	<h2 class="demo-h" data-fa="حالت خالی">Empty state</h2>
+	<div class="wpui-card"><div class="wpui-empty">
+		<h3 data-fa="هنوز فرمی نساخته‌اید">No forms yet</h3>
+		<p data-fa="اولین فرم خود را بسازید تا اینجا نمایش داده شود.">Create your first form and it will show up here.</p>
+		<button type="button" class="wpui-btn wpui-btn--primary"><span data-fa="ساخت فرم">Create form</span></button>
+	</div></div>
+
+	<!-- Modal -->
+	<dialog class="wpui-modal" id="demo-modal" aria-labelledby="demo-modal-title">
+		<form method="dialog">
+			<div class="wpui-modal__head">
+				<h2 id="demo-modal-title" data-fa="حذف ۳ مورد؟">Delete 3 items?</h2>
+				<button type="button" class="wpui-btn wpui-btn--ghost wpui-btn--icon" data-wpui-close aria-label="Close" data-fa-aria-label="بستن">×</button>
+			</div>
+			<div class="wpui-modal__body"><p data-fa="این عمل قابل بازگشت نیست.">This action cannot be undone.</p></div>
+			<div class="wpui-modal__foot">
+				<button type="button" class="wpui-btn wpui-btn--ghost" data-wpui-close><span data-fa="انصراف">Cancel</span></button>
+				<button class="wpui-btn wpui-btn--danger" value="confirm"><span data-fa="حذف">Delete</span></button>
+			</div>
+		</form>
+	</dialog>
+</div>
+</main>
+</div>
+<script src="../assets/wpui.js"></script>
+<script src="demo.js"></script>
+<script>
+	// optgroup labels are attributes, not text: swap them on language change.
+	document.addEventListener('demo:lang', function (e) {
+		document.querySelectorAll('optgroup[data-fa-label]').forEach(function (g) {
+			if (!g.hasAttribute('data-en-label')) g.setAttribute('data-en-label', g.label);
+			g.label = e.detail.lang === 'fa' ? g.getAttribute('data-fa-label') : g.getAttribute('data-en-label');
+		});
+	});
+</script>
+</body>
+</html>
