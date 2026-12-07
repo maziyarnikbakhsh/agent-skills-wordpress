@@ -7,7 +7,7 @@
 | Rows | ≲ 300 rows in the DOM | any size |
 | Search / filter / sort | instant, in the browser | query args → SQL (`LIMIT`/`OFFSET`, `ORDER BY` whitelist) |
 | URL shareable state | no | yes (`?s=&status=&orderby=&paged=`) |
-| Example | `examples/table.html` | below |
+| Example | `examples/app.html#customers` | below |
 
 `WP_List_Table` is still fine for core-looking screens, but it is marked private API and its markup does not use these classes. A custom table with the kit gives you full control of RTL and design.
 

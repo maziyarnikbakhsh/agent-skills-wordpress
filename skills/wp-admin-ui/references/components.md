@@ -1,6 +1,6 @@
 # Component catalogue
 
-All markup must sit inside `<div class="wpui">`. Live versions: `examples/index.html`.
+All markup must sit inside `<div class="wpui">`. Live versions: `examples/app.html` (full plugin page) and `examples/index.html` (every component).
 Every component is native HTML first; `wpui.js` only enhances. Without JS the forms still submit.
 
 ## Layout
@@ -20,6 +20,70 @@ Every component is native HTML first; `wpui.js` only enhances. Without JS the fo
 ```
 
 Helpers: `.wpui-grid` (auto-fit cards), `.wpui-row` (inline flex, wraps), `.wpui-stack` (vertical gap), `.wpui-sr-only`.
+
+## App shell (multi-section plugin page)
+
+Order on screen: **notices → plugin header → sidebar + content**.
+
+```html
+<div class="wrap wpui-wrap">
+  <hr class="wp-header-end">  <!-- WordPress moves core/other plugins' notices right here -->
+  <div class="wpui" data-scheme="light">
+
+    <div class="wpui-notices">  <!-- this plugin's own notices -->
+      <div class="wpui-notice wpui-notice--warning" role="status">
+        <svg class="wpui-icon wpui-notice__icon" …></svg><p>License expires in 7 days.</p>
+        <a class="wpui-btn wpui-btn--sm" href="…">Renew</a>
+        <button type="button" class="wpui-notice__close" aria-label="Dismiss">×</button>
+      </div>
+    </div>
+
+    <header class="wpui-appbar">
+      <div class="wpui-brand">
+        <span class="wpui-brand__logo" aria-hidden="true">SN</span>   <!-- or <img src="logo.svg" alt=""> -->
+        <div class="wpui-brand__text">
+          <h1 class="wpui-brand__name">Smart Notify
+            <span class="wpui-badge wpui-badge--primary wpui-badge--plain wpui-version">v1.2.0</span></h1>
+          <p class="wpui-brand__by">by <a href="https://…">Developer name</a></p>
+        </div>
+      </div>
+      <div class="wpui-appbar__actions">
+        <a class="wpui-btn wpui-btn--ghost" href="…">Docs</a>
+        <button type="button" class="wpui-btn wpui-btn--icon" data-wpui-scheme-toggle aria-label="Dark mode">…moon…</button>
+      </div>
+    </header>
+
+    <div class="wpui-app">
+      <aside class="wpui-sidebar">
+        <nav class="wpui-sidenav" data-wpui-tabs data-wpui-hash aria-label="Plugin sections">
+          <div class="wpui-sidenav__group">Settings</div>
+          <button type="button" class="wpui-sidenav__item" aria-controls="general"><svg class="wpui-icon" …></svg><span>General</span></button>
+          <button type="button" class="wpui-sidenav__item" aria-controls="customers">…<span class="wpui-sidenav__count">57</span></button>
+        </nav>
+        <div class="wpui-sidenav__footer">…optional upsell / help card…</div>
+      </aside>
+      <div class="wpui-app__content">
+        <section class="wpui-tabpanel" id="general">
+          <div class="wpui-page-head">
+            <div class="wpui-page-head__text"><h2>General</h2><p>Description.</p></div>
+            <div class="wpui-page-head__actions">…</div>
+          </div>
+          …cards…
+        </section>
+        <section class="wpui-tabpanel" id="customers" hidden>…</section>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+- **Why `<hr class="wp-header-end">`:** WordPress's `common.js` moves every `.notice` / `.updated` / `.error` to just after `.wp-header-end` (or after the first `h1`/`h2` when it is missing). Putting it first in `.wrap` keeps all notices above the plugin header. The kit restyles those core notices lightly (rounded, soft shadow) on the plugin's own screens.
+- **Version:** `.wpui-version` keeps `v1.2.0` LTR inside RTL text. Print it from the plugin header constant, not a hard-coded string.
+- **Sidebar, client mode** (above): all sections are in the page; `data-wpui-tabs` turns it into a vertical tablist (↑/↓, Home/End), `data-wpui-hash` keeps `#section` in the URL so reloads and links (`admin.php?page=x#customers`) open the right section.
+- **Sidebar, server mode:** use links instead of buttons and drop `data-wpui-tabs`:
+  `<a class="wpui-sidenav__item" href="admin.php?page=smart-notify&section=customers" aria-current="page">`. Render only the current section. Better for heavy sections or ones with their own forms.
+- **Responsive:** under 960px the sidebar becomes a horizontal, scrollable strip (groups and footer hidden) and the active item is scrolled into view.
+- Only one `<h1>` on the page (the plugin name); section titles are `<h2>`.
 
 ## Buttons
 
@@ -146,6 +210,46 @@ Native `<dialog>` gives focus trapping, Esc to close and a backdrop. Read the re
 
 `<div class="wpui-empty"><h3>No items</h3><p>…</p><a class="wpui-btn wpui-btn--primary">Create</a></div>`
 
+## Stat cards, avatars, skeleton
+
+```html
+<div class="wpui-stats">
+  <div class="wpui-stat">
+    <div class="wpui-stat__label">Messages sent</div>
+    <div class="wpui-stat__value">12,480</div>
+    <div class="wpui-stat__delta is-up">↑ 12.5% <span>vs last month</span></div>   <!-- is-up | is-down -->
+  </div>
+  <div class="wpui-stat" aria-busy="true"><span class="wpui-skeleton" style="width:60%;height:28px"></span></div>
+</div>
+<div class="wpui-person"><span class="wpui-avatar" style="--h:210" aria-hidden="true">SA</span><div>…name / email…</div></div>
+```
+
+`--h` is the avatar hue (0–360); derive it from the user ID for a stable color. Use `<img>` inside `.wpui-avatar` for real photos (`get_avatar_url()`).
+
+## Toasts
+
+- JS: `WPUI.toast( 'Saved.', { type: 'success' | 'error' | 'info', timeout: 3500 } )`.
+- From PHP after a redirect: print `<div data-wpui-toast="success" hidden><?php echo esc_html( $msg ); ?></div>` inside `.wpui`; it is shown once on load and removed.
+- Toasts are announced politely (`role="status"`). Keep errors that need action as notices, not toasts.
+
+## Unsaved-changes bar
+
+```html
+<form action="options.php" method="post" data-wpui-dirty>
+  …fields / sections…
+  <div class="wpui-savebar" hidden>
+    <span class="wpui-savebar__text">Unsaved changes</span>
+    <button type="reset" class="wpui-btn wpui-btn--ghost">Discard</button>
+    <button type="submit" class="wpui-btn wpui-btn--primary">Save changes</button>
+  </div>
+</form>
+```
+
+Appears on the first `input`/`change`, hides on reset/submit, and warns before leaving the page (`data-wpui-dirty="nowarn"` to disable). Mark controls that are not settings (search boxes, filters) with `data-wpui-ignore-dirty` on them or a wrapper. When the sidebar shows a section outside the form, the bar hides automatically.
+
 ## Theming
 
-Override tokens on `.wpui` (e.g. `--wpui-radius: 2px`). `--wpui-primary` defaults to `--wp-admin-theme-color`, so the kit follows the user's admin color scheme automatically.
+- Tokens live on `.wpui` (`--wpui-primary`, `--wpui-radius`, `--wpui-font`, …); override them in your own CSS.
+- `data-accent="admin"` on `.wpui` uses the user's admin color scheme (`--wp-admin-theme-color`) instead of the default indigo.
+- `data-scheme="light" | "dark" | "auto"` on `.wpui`. A `[data-wpui-scheme-toggle]` button switches light/dark and remembers it in `localStorage` (`wpui-scheme`); to sync across devices, also save it to user meta via REST/AJAX and print it server-side.
+- Fonts: Inter (Latin) and Vazirmatn (Persian) are referenced by name only — bundle them in the plugin (see `rtl-ltr.md`); otherwise system fonts are used.

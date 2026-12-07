@@ -1,15 +1,22 @@
 /*!
- * WPUI — lightweight admin UI kit for WordPress plugins (LTR + RTL).
+ * WPUI — modern admin UI kit for WordPress plugins (LTR + RTL, light + dark).
  * Vanilla JS, no dependencies, progressive enhancement over native markup.
  *
- *   WPUI.init(root?)   enhance everything inside root (idempotent; call again after DOM/lang changes)
- *   WPUI.l10n          UI strings; override with window.wpuiL10n before this file loads
- *                      (wp_add_inline_script( 'my-wpui', 'window.wpuiL10n=…', 'before' ))
+ *   WPUI.init(root?)          enhance everything inside root (idempotent; call again after DOM/lang changes)
+ *   WPUI.toast(msg, opts?)    show a toast; opts: { type: 'success'|'error'|'info', timeout: ms }
+ *   WPUI.l10n                 UI strings; override with window.wpuiL10n before this file loads
+ *                             (wp_add_inline_script( 'my-wpui', 'window.wpuiL10n=…', 'before' ))
  *
  * Components (data attributes):
  *   select[multiple].wpui-multiselect      chips + search dropdown, keeps the native select in sync
- *   [data-wpui-tabs]                        role=tablist with .wpui-tab buttons (aria-controls → panel id)
+ *   [data-wpui-tabs]                        tablist: any child with aria-controls → panel id.
+ *                                           Horizontal tabs (.wpui-tab) or vertical sidebar (.wpui-sidenav
+ *                                           or aria-orientation="vertical"); add data-wpui-hash to keep the
+ *                                           active section in location.hash
  *   [data-wpui-table]                       client-side search / filter / sort / pagination / bulk select
+ *   form[data-wpui-dirty]                   shows its .wpui-savebar on change, warns before leaving
+ *   [data-wpui-toast="success|error|info"]  server-rendered message shown as a toast on load
+ *   [data-wpui-scheme-toggle]               light/dark switch for the closest .wpui (remembered per browser)
  *   .wpui-notice__close                     dismiss a notice
  *   [data-wpui-open="dialogId"], [data-wpui-close]   native <dialog> modals
  */
@@ -234,47 +241,150 @@
 	};
 	MultiSelect.prototype.refresh = function () { this.renderChips(); this.renderList(); };
 
-	/* ---------- Tabs ---------- */
+	/* ---------- Tabs + sidebar navigation ----------
+	   Any element with aria-controls inside [data-wpui-tabs] is a tab. A .wpui-sidenav
+	   (or aria-orientation="vertical") also responds to ArrowUp/ArrowDown; Left/Right
+	   still work because the sidebar turns horizontal on small screens. */
 	function Tabs(list) {
 		var self = this;
 		this.list = list;
+		this.vertical = list.classList.contains('wpui-sidenav') || list.getAttribute('aria-orientation') === 'vertical';
 		list.setAttribute('role', 'tablist');
+		if (this.vertical) list.setAttribute('aria-orientation', 'vertical');
+		Array.prototype.forEach.call(list.children, function (c) { if (!c.hasAttribute('aria-controls')) c.setAttribute('role', 'presentation'); });
 		this.tabs().forEach(function (tab) {
 			tab.setAttribute('role', 'tab');
+			if (!tab.id) tab.id = id('wpui-tab');
 			var panel = document.getElementById(tab.getAttribute('aria-controls'));
-			if (panel) { panel.setAttribute('role', 'tabpanel'); panel.tabIndex = 0; if (tab.id) panel.setAttribute('aria-labelledby', tab.id); }
+			if (panel) { panel.setAttribute('role', 'tabpanel'); panel.tabIndex = -1; panel.setAttribute('aria-labelledby', tab.id); }
 		});
-		list.addEventListener('click', function (e) { var tab = e.target.closest('[role="tab"]'); if (tab) self.select(tab); });
+		list.addEventListener('click', function (e) { var tab = e.target.closest('[role="tab"]'); if (tab) { e.preventDefault(); self.select(tab); } });
 		list.addEventListener('keydown', function (e) { self.onKey(e); });
 		var initial = this.tabs().filter(function (x) { return x.getAttribute('aria-selected') === 'true'; })[0] || this.tabs()[0];
 		var hash = list.hasAttribute('data-wpui-hash') && window.location.hash.slice(1);
 		if (hash) { var fromHash = this.tabs().filter(function (x) { return x.getAttribute('aria-controls') === hash; })[0]; if (fromHash) initial = fromHash; }
-		if (initial) this.select(initial, true);
+		if (initial) { this.select(initial, true); this.syncReferer(initial); }
+		if (list.hasAttribute('data-wpui-hash')) {
+			window.addEventListener('hashchange', function () {
+				var h = window.location.hash.slice(1), tab = self.tabs().filter(function (x) { return x.getAttribute('aria-controls') === h; })[0];
+				if (tab && tab !== self.current) self.select(tab, true);
+			});
+		}
 	}
-	Tabs.prototype.tabs = function () { return Array.prototype.slice.call(this.list.querySelectorAll('.wpui-tab')); };
+	Tabs.prototype.tabs = function () { return Array.prototype.slice.call(this.list.querySelectorAll('[aria-controls]')); };
 	Tabs.prototype.select = function (tab, silent) {
-		var self = this;
+		var panelOn = null;
 		this.tabs().forEach(function (x) {
 			var on = x === tab, panel = document.getElementById(x.getAttribute('aria-controls'));
 			x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
-			if (panel) panel.hidden = !on;
+			if (panel) { panel.hidden = !on; if (on) panelOn = panel; }
 		});
-		if (!silent && this.list.hasAttribute('data-wpui-hash') && window.history.replaceState) {
+		this.current = tab;
+		this.reveal();
+		if (silent) return;
+		if (this.list.hasAttribute('data-wpui-hash') && window.history.replaceState) {
 			window.history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
 		}
-		if (!silent) tab.dispatchEvent(new CustomEvent('wpui:tab', { bubbles: true, detail: { panel: tab.getAttribute('aria-controls') } }));
-		self.current = tab;
+		this.syncReferer(tab);
+		// Sidebar sections replace the whole content column: bring its top into view.
+		if (this.vertical && panelOn && panelOn.getBoundingClientRect().top < 0) panelOn.scrollIntoView({ block: 'start' });
+		tab.dispatchEvent(new CustomEvent('wpui:tab', { bubbles: true, detail: { panel: tab.getAttribute('aria-controls') } }));
+	};
+	/* Settings API: options.php redirects back to _wp_http_referer after saving. Putting the
+	   active section in its hash brings the user back to the section they saved. */
+	Tabs.prototype.syncReferer = function (tab) {
+		if (!this.list.hasAttribute('data-wpui-hash') || !tab) return;
+		var hash = '#' + tab.getAttribute('aria-controls');
+		each(document, 'input[name="_wp_http_referer"]', function (input) { input.value = input.value.split('#')[0] + hash; });
+	};
+	/* Horizontal (mobile) sidebar or overflowing tabs: keep the active item visible. */
+	Tabs.prototype.reveal = function () {
+		var l = this.list, tab = this.current;
+		if (!tab || l.scrollWidth <= l.clientWidth) return;
+		var r = tab.getBoundingClientRect(), lr = l.getBoundingClientRect();
+		if (r.left < lr.left || r.right > lr.right) l.scrollLeft += (r.left + r.width / 2) - (lr.left + lr.width / 2);
 	};
 	Tabs.prototype.onKey = function (e) {
-		var tabs = this.tabs(), i = tabs.indexOf(document.activeElement), rtl = isRTL(this.list), next = null;
+		var tabs = this.tabs(), i = tabs.indexOf(document.activeElement), rtl = isRTL(this.list), n = tabs.length, next = null;
 		if (i < 0) return;
 		// In RTL the visual "next" tab is to the LEFT, so ArrowLeft moves forward.
-		if (e.key === 'ArrowRight') next = tabs[(i + (rtl ? -1 : 1) + tabs.length) % tabs.length];
-		else if (e.key === 'ArrowLeft') next = tabs[(i + (rtl ? 1 : -1) + tabs.length) % tabs.length];
+		if (e.key === 'ArrowRight') next = tabs[(i + (rtl ? -1 : 1) + n) % n];
+		else if (e.key === 'ArrowLeft') next = tabs[(i + (rtl ? 1 : -1) + n) % n];
+		else if (this.vertical && e.key === 'ArrowDown') next = tabs[(i + 1) % n];
+		else if (this.vertical && e.key === 'ArrowUp') next = tabs[(i - 1 + n) % n];
 		else if (e.key === 'Home') next = tabs[0];
-		else if (e.key === 'End') next = tabs[tabs.length - 1];
+		else if (e.key === 'End') next = tabs[n - 1];
 		if (next) { e.preventDefault(); next.focus(); this.select(next); }
 	};
+
+	/* ---------- Toasts ---------- */
+	var ICONS = {
+		success: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+		error: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>',
+		info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'
+	};
+	function icon(name) {
+		var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+		s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'wpui-icon'); s.setAttribute('aria-hidden', 'true');
+		s.innerHTML = ICONS[name] || ICONS.info;
+		return s;
+	}
+	WPUI.toast = function (message, opts) {
+		opts = opts || {};
+		var type = opts.type || 'success';
+		var root = opts.root || document.querySelector('.wpui');
+		if (!root) return null;
+		var box = root.querySelector(':scope > .wpui-toasts');
+		if (!box) { box = el('div', { class: 'wpui-toasts', role: 'status', 'aria-live': 'polite' }); root.appendChild(box); }
+		var toast = el('div', { class: 'wpui-toast wpui-toast--' + type }, [icon(type), el('span', { text: message })]);
+		box.appendChild(toast);
+		setTimeout(function () {
+			toast.classList.add('is-leaving');
+			setTimeout(function () { toast.remove(); }, 220);
+		}, opts.timeout || 3500);
+		return toast;
+	};
+
+	/* ---------- Unsaved-changes bar ---------- */
+	function DirtyForm(form) {
+		var self = this;
+		this.form = form;
+		this.bar = form.querySelector('.wpui-savebar');
+		this.dirty = false;
+		function mark(e) {
+			if (e.target.closest('[data-wpui-ignore-dirty]')) return;
+			self.set(true);
+		}
+		form.addEventListener('input', mark);
+		form.addEventListener('change', mark);
+		form.addEventListener('reset', function () {
+			self.set(false);
+			// Let the browser reset values first, then resync enhanced controls.
+			setTimeout(function () { each(form, 'select.wpui-multiselect', function (s) { s.dispatchEvent(new Event('wpui:sync')); }); });
+		});
+		form.addEventListener('submit', function () { self.dirty = false; });
+		window.addEventListener('beforeunload', function (e) {
+			if (self.dirty && form.getAttribute('data-wpui-dirty') !== 'nowarn') { e.preventDefault(); e.returnValue = ''; }
+		});
+	}
+	DirtyForm.prototype.set = function (on) {
+		this.dirty = on;
+		if (this.bar) this.bar.hidden = !on;
+	};
+
+	/* ---------- Light / dark toggle ---------- */
+	var SCHEME_KEY = 'wpui-scheme';
+	function applyScheme(root, scheme) {
+		root.setAttribute('data-scheme', scheme);
+		each(root, '[data-wpui-scheme-toggle]', function (b) { b.setAttribute('aria-pressed', scheme === 'dark' ? 'true' : 'false'); });
+	}
+	function initScheme(root) {
+		var stored = null;
+		try { stored = window.localStorage.getItem(SCHEME_KEY); } catch (e) { /* storage blocked */ }
+		var initial = stored || root.getAttribute('data-scheme') || 'light';
+		if (initial === 'auto') initial = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+		applyScheme(root, initial);
+	}
 
 	/* ---------- Table: search / filter / sort / paginate / bulk select ---------- */
 	function Table(root) {
@@ -451,6 +561,13 @@
 				if (d && d.showModal) { d._wpuiOpener = opener; d.showModal(); }
 				return;
 			}
+			var schemeBtn = e.target.closest('[data-wpui-scheme-toggle]');
+			if (schemeBtn) {
+				var r = schemeBtn.closest('.wpui'), next = r.getAttribute('data-scheme') === 'dark' ? 'light' : 'dark';
+				applyScheme(r, next);
+				try { window.localStorage.setItem(SCHEME_KEY, next); } catch (err) { /* storage blocked */ }
+				return;
+			}
 			var closer = e.target.closest('[data-wpui-close]');
 			if (closer) { var dlg = closer.closest('dialog'); if (dlg) dlg.close(closer.getAttribute('data-wpui-close') || ''); }
 		});
@@ -466,8 +583,14 @@
 		WPUI.l10n = Object.assign({}, defaults, window.wpuiL10n || {});
 		bindGlobal();
 		each(root, 'select[multiple].wpui-multiselect', function (s) { s._wpui ? s._wpui.refresh() : (s._wpui = new MultiSelect(s)); });
-		each(root, '[data-wpui-tabs]', function (n) { if (!n._wpui) n._wpui = new Tabs(n); });
+		each(root, '[data-wpui-tabs]', function (n) { n._wpui ? n._wpui.reveal() : (n._wpui = new Tabs(n)); });
 		each(root, '[data-wpui-table]', function (n) { n._wpui ? n._wpui.refresh() : (n._wpui = new Table(n)); });
+		each(root, 'form[data-wpui-dirty]', function (f) { if (!f._wpuiDirty) f._wpuiDirty = new DirtyForm(f); });
+		each(document, '.wpui', function (r) { if (!r._wpuiScheme && r.querySelector('[data-wpui-scheme-toggle]')) { r._wpuiScheme = true; initScheme(r); } });
+		each(root, '[data-wpui-toast]', function (n) {
+			WPUI.toast(n.textContent.trim(), { type: n.getAttribute('data-wpui-toast') || 'success', root: n.closest('.wpui') });
+			n.remove();
+		});
 		return WPUI;
 	};
 	WPUI.sprintf = sprintf;
