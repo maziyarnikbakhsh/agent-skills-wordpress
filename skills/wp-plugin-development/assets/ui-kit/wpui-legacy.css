@@ -1,0 +1,92 @@
+/*!
+ * Smart Nik UI — WordPress core admin markup (form-table, buttons, tabs, list tables) in the kit's look.
+ * Loads last. Applies only inside .wpui-legacy, and leaves elements that carry a kit class alone.
+ * It is a bridge: drop the file once a plugin's screens use the kit's own markup.
+ */
+.wpui .wpui-legacy { min-width: 0; }
+.wpui .wpui-legacy > .wrap { margin: 0; }
+.wpui .wpui-legacy :is(h1, h2, h3):not([class*="wpui-"]) { margin: 0 0 12px; padding: 0; font-weight: 700; line-height: 1.5; color: var(--wpui-text); }
+.wpui .wpui-legacy h1:not([class*="wpui-"]) { font-size: 20px; }
+.wpui .wpui-legacy h2:not([class*="wpui-"]) { font-size: 16px; }
+.wpui .wpui-legacy h3:not([class*="wpui-"]) { font-size: 14.5px; }
+.wpui .wpui-legacy p:not([class]) { color: inherit; }
+.wpui .wpui-legacy .description { margin: 6px 0 0; font-size: 13px; color: var(--wpui-muted); }
+.wpui .wpui-legacy code { color: var(--wpui-text); background: var(--wpui-hover); }
+
+/* Fields. :where() keeps the base rule weaker than the select, focus and checked rules after it. */
+.wpui .wpui-legacy :is(input:where([type="text"], [type="search"], [type="email"], [type="url"], [type="tel"], [type="number"], [type="password"], [type="date"], [type="time"], [type="datetime-local"], :not([type])), select, textarea):not([class*="wpui-"]) {
+	max-width: 100%; min-height: var(--wpui-control-h); margin: 0; padding: 6px 12px; font: inherit; line-height: 1.5; color: var(--wpui-text); background-color: var(--wpui-field-bg); border: 1px solid var(--wpui-border); border-radius: var(--wpui-radius-sm); box-shadow: none;
+}
+.wpui .wpui-legacy select:not([class*="wpui-"], [multiple]) { padding-inline-end: 30px; }
+.wpui[data-scheme="dark"] .wpui-legacy select:not([class*="wpui-"], [multiple]) { background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 6l5 5 5-5 2 1-7 7-7-7 2-1z' fill='%23b0b0aa'/%3E%3C/svg%3E"); }
+.wpui .wpui-legacy textarea:not([class*="wpui-"]) { min-height: 96px; }
+.wpui .wpui-legacy :is(input, select, textarea):not([type="checkbox"], [type="radio"], [class*="wpui-"]):focus { border-color: var(--wpui-primary); outline: 0; box-shadow: var(--wpui-focus); }
+.wpui .wpui-legacy input:is([type="checkbox"], [type="radio"]):not([class*="wpui-"], :checked) { background: var(--wpui-field-bg); border-color: var(--wpui-subtle); box-shadow: none; }
+.wpui .wpui-legacy input:is([type="checkbox"], [type="radio"]):not([class*="wpui-"]):focus-visible { border-color: var(--wpui-primary); box-shadow: var(--wpui-focus); }
+.wpui .wpui-legacy input:is([type="checkbox"], [type="radio"]):not([class*="wpui-"]):checked { background-color: #141414; border-color: #141414; }
+.wpui[data-scheme="dark"] .wpui-legacy input:is([type="checkbox"], [type="radio"]):not([class*="wpui-"]):checked { background-color: #7a5c00; border-color: #7a5c00; }
+
+/* Buttons */
+.wpui .wpui-legacy .button { min-height: var(--wpui-control-h); padding: 6px 14px; font: inherit; font-weight: 600; line-height: 1.6; color: var(--wpui-text); background: var(--wpui-bg); border: 1px solid var(--wpui-border); border-radius: var(--wpui-radius-sm); box-shadow: none; text-shadow: none; }
+.wpui .wpui-legacy .button:hover { color: var(--wpui-text); background: var(--wpui-bg-subtle); border-color: var(--wpui-primary); }
+.wpui .wpui-legacy .button-primary, .wpui .wpui-legacy .button-primary:hover { color: var(--wpui-on-brand); background: var(--wpui-brand); border-color: var(--wpui-brand); }
+.wpui .wpui-legacy .button-primary:hover { background: var(--wpui-brand-hover); }
+.wpui .wpui-legacy .button.button-small { min-height: 30px; padding: 2px 10px; font-size: 13px; }
+.wpui .wpui-legacy .button:focus-visible { outline: 0; box-shadow: var(--wpui-focus); }
+.wpui .wpui-legacy .button:is(:disabled, .disabled) { opacity: .5; }
+.wpui .wpui-legacy .submit { margin: 0 0 var(--wpui-gap); padding: 0; }
+
+/* Tabs */
+.wpui .wpui-legacy .nav-tab-wrapper { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 20px; padding: 0; border-block-end: 1px solid var(--wpui-border); }
+.wpui .wpui-legacy .nav-tab { float: none; margin: 0 0 -1px; padding: 9px 12px; font-size: 14px; font-weight: 500; line-height: 1.6; color: var(--wpui-muted); background: none; border: 0; border-block-end: 2px solid transparent; }
+.wpui .wpui-legacy .nav-tab:hover { color: var(--wpui-text); }
+.wpui .wpui-legacy .nav-tab:focus-visible { outline: 0; box-shadow: inset var(--wpui-focus); }
+.wpui .wpui-legacy .nav-tab-active { font-weight: 600; color: var(--wpui-text); border-block-end-color: var(--wpui-primary); }
+
+/* Settings tables */
+.wpui .wpui-legacy .form-table { margin: 0 0 var(--wpui-gap); background: var(--wpui-bg); border: 1px solid var(--wpui-border); border-spacing: 0; border-collapse: separate; border-radius: var(--wpui-radius); }
+.wpui .wpui-legacy .form-table :is(th, td) { padding: 16px 20px; font-size: 14px; line-height: 1.6; color: var(--wpui-text); border-block-end: 1px solid var(--wpui-border-soft); }
+.wpui .wpui-legacy .form-table th { width: 230px; font-weight: 600; text-align: start; }
+.wpui .wpui-legacy .form-table tr:last-child > :is(th, td) { border-block-end: 0; }
+/* Already inside a card or a cell: no second frame. */
+.wpui .wpui-legacy :is(.wpui-card, td) .form-table { margin: 0; border: 0; background: none; }
+
+/* Boxes */
+.wpui .wpui-legacy :is(.postbox, .card) { max-width: none; margin: 0 0 var(--wpui-gap); padding: 0; color: var(--wpui-text); background: var(--wpui-bg); border: 1px solid var(--wpui-border); border-radius: var(--wpui-radius); box-shadow: var(--wpui-shadow-sm); }
+.wpui .wpui-legacy .card { padding: 18px 20px; }
+.wpui .wpui-legacy .postbox-header { padding: 12px 20px; border-block-end: 1px solid var(--wpui-border-soft); }
+.wpui .wpui-legacy .postbox-header :is(h2, h3) { margin: 0; padding: 0; }
+.wpui .wpui-legacy .postbox .inside { margin: 0; padding: 16px 20px; }
+
+/* Tables, including WP_List_Table */
+.wpui .wpui-legacy .widefat { color: var(--wpui-text); background: var(--wpui-bg); border: 1px solid var(--wpui-border); border-spacing: 0; border-collapse: separate; border-radius: var(--wpui-radius); box-shadow: var(--wpui-shadow-sm); overflow: hidden; }
+.wpui .wpui-legacy .widefat :is(th, td) { padding: 11px 14px; font-size: 13.5px; line-height: 1.6; color: var(--wpui-text); vertical-align: middle; border: 0; border-block-end: 1px solid var(--wpui-border-soft); }
+.wpui .wpui-legacy .widefat :is(thead, tfoot) :is(th, td) { font-weight: 600; color: var(--wpui-muted); background: var(--wpui-bg-subtle); }
+.wpui .wpui-legacy .widefat :is(thead, tfoot) .sortable a, .wpui .wpui-legacy .widefat :is(thead, tfoot) .sorted a { padding: 0; color: inherit; }
+.wpui .wpui-legacy .widefat > tbody > tr, .wpui .wpui-legacy .striped > tbody > :nth-child(odd) { background: var(--wpui-bg); }
+.wpui .wpui-legacy .widefat > tbody > tr:hover { background: var(--wpui-bg-subtle); }
+.wpui .wpui-legacy .widefat tfoot { display: none; }
+.wpui .wpui-legacy .widefat > tbody > tr:last-child > * { border-block-end: 0; }
+.wpui .wpui-legacy .widefat .check-column { width: 44px; padding: 11px 14px; }
+.wpui .wpui-legacy .widefat .check-column input { margin: 0; }
+.wpui .wpui-legacy .widefat a:not([class*="wpui-"], .button) { color: var(--wpui-text); text-decoration: underline; text-decoration-color: var(--wpui-border); text-underline-offset: 4px; }
+.wpui .wpui-legacy .widefat a:not([class*="wpui-"], .button):hover { text-decoration-color: currentColor; }
+.wpui .wpui-legacy .row-actions { color: var(--wpui-subtle); }
+.wpui .wpui-legacy .row-actions :is(.delete, .trash) a { color: var(--wpui-danger); }
+.wpui .wpui-legacy .tablenav { height: auto; min-height: var(--wpui-control-h); margin: 10px 0; }
+.wpui .wpui-legacy .tablenav .actions { padding: 0; margin-inline-end: 10px; }
+.wpui .wpui-legacy .tablenav-pages { margin: 0; color: var(--wpui-muted); }
+.wpui .wpui-legacy .tablenav-pages .button { min-width: 34px; min-height: 34px; padding: 2px 8px; }
+.wpui .wpui-legacy .tablenav-pages .current-page { width: auto; min-height: 34px; padding: 2px 6px; }
+.wpui .wpui-legacy .subsubsub { margin: 0 0 10px; color: var(--wpui-subtle); }
+.wpui .wpui-legacy .subsubsub a { color: var(--wpui-muted); }
+.wpui .wpui-legacy .subsubsub a.current { font-weight: 700; color: var(--wpui-text); }
+.wpui .wpui-legacy .search-box { display: flex; gap: 8px; margin: 0 0 10px; }
+
+@media (max-width: 782px) {
+	.wpui .wpui-legacy .form-table th { width: auto; padding-block-end: 0; border-block-end: 0; }
+	.wpui .wpui-legacy .form-table td { padding-block-start: 6px; }
+	.wpui .wpui-legacy .form-table input:is([type="text"], [type="email"], [type="url"], [type="password"]) { width: 100%; }
+	.wpui .wpui-legacy .search-box { float: none; clear: both; position: static; width: auto; height: auto; }
+	.wpui .wpui-legacy .search-box input[type="search"] { flex: 1; min-width: 0; width: auto; }
+}

@@ -1,0 +1,90 @@
+/*!
+ * Smart Nik UI — "rail" layout: full-height dark navigation, drawer on small screens.
+ * Loads after wpui-brand.css. Active only on .wpui[data-layout="rail"].
+ */
+#wpcontent:has(.wpui[data-layout="rail"]) { padding-inline-start: 0; }
+.wpui-wrap:has(> .wpui[data-layout="rail"]) { margin: 0; }
+.wpui-wrap:has(> .wpui[data-layout="rail"]) > :is(.notice, div.updated, div.error) { margin: 12px 20px; }
+.wpui[data-layout="rail"] { --rail: #141414; --rail-text: #e8e8e4; --rail-muted: #a3a39d; --rail-accent: #ffc300; margin: 0; padding: 0; border-radius: 0; background: var(--wpui-bg-subtle); }
+.wpui[data-layout="rail"] .wpui-app { grid-template-columns: 236px minmax(0, 1fr); gap: 0; align-items: stretch; min-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px)); }
+
+.wpui[data-layout="rail"] .wpui-sidebar { position: sticky; top: var(--wp-admin--admin-bar--height, 32px); display: flex; flex-direction: column; gap: 0; align-self: start; height: calc(100vh - var(--wp-admin--admin-bar--height, 32px)); padding: 0 12px; color: var(--rail-text); background: var(--rail); }
+.wpui[data-layout="rail"] .wpui-brand { padding: 16px 6px; border-block-end: 1px solid rgb(255 255 255 / .1); }
+.wpui[data-layout="rail"] .wpui-brand__logo { width: 38px; height: 38px; color: #141414; background: var(--rail-accent); }
+.wpui[data-layout="rail"] .wpui-brand__name { gap: 0 8px; font-size: 16px; color: #fff; }
+.wpui[data-layout="rail"] .wpui-brand__by { font-size: 12px; color: var(--rail-muted); }
+.wpui[data-layout="rail"] .wpui-brand__by a:hover { color: var(--rail-accent); }
+.wpui[data-layout="rail"] .wpui-version { padding: 0; font-size: 11.5px; color: var(--rail-muted); background: none; border: 0; box-shadow: none; }
+.wpui .wpui-rail__search { display: flex; align-items: center; gap: 8px; margin-block: 14px; padding-inline: 12px; color: var(--rail-muted); background: rgb(255 255 255 / .07); border-radius: 9px; }
+.wpui .wpui-rail__search:focus-within { box-shadow: 0 0 0 2px var(--rail-accent); }
+.wpui .wpui-rail__search input { width: 100%; min-width: 0; min-height: 38px; margin: 0; padding: 0; font: inherit; font-size: 13px; color: #fff; background: none; border: 0; box-shadow: none; outline: 0; }
+.wpui .wpui-rail__search input::placeholder { color: var(--rail-muted); }
+.wpui .wpui-rail__none { margin: 0; padding: 8px 12px; font-size: 13px; color: var(--rail-muted); }
+.wpui[data-layout="rail"] .wpui-sidenav__group { color: var(--rail-muted); }
+.wpui[data-layout="rail"] .wpui-sidenav__item { min-height: 48px; padding-block: 5px; color: var(--rail-text); }
+.wpui[data-layout="rail"] .wpui-sidenav__item:hover { color: var(--rail-accent); background: rgb(255 255 255 / .07); }
+.wpui[data-layout="rail"] .wpui-sidenav__item:is([aria-selected="true"], [aria-current="page"]) { color: #141414; background: var(--rail-accent); box-shadow: none; }
+.wpui[data-layout="rail"] .wpui-sidenav__item:is([aria-selected="true"], [aria-current="page"]) .wpui-icon { color: inherit; }
+.wpui[data-layout="rail"] .wpui-sidenav__item:focus-visible { outline: 2px solid #fff; outline-offset: -2px; box-shadow: none; }
+/* Only the list scrolls; Settings stays pinned to the bottom of the menu. */
+.wpui[data-layout="rail"] .wpui-sidenav { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #4a4a46 transparent; }
+.wpui[data-layout="rail"] .wpui-sidenav > * { flex: none; }
+.wpui[data-layout="rail"] .wpui-sidenav__end { position: sticky; bottom: 0; margin-block-start: auto; padding-block: 10px 12px; border-block-start: 1px solid rgb(255 255 255 / .14); background: var(--rail); }
+
+.wpui[data-layout="rail"] .wpui-app__content { padding: 0 28px 40px; }
+.wpui[data-layout="rail"] .wpui-appbar { min-height: 71px; margin: 0 -28px 24px; padding: 12px 28px; border-width: 0 0 1px; border-radius: 0; box-shadow: none; }
+.wpui[data-layout="rail"] .wpui-notices { margin-block: 0 22px; }
+.wpui .wpui-crumbs { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--wpui-muted); }
+.wpui .wpui-crumbs strong { color: var(--wpui-text); }
+html:not([dir="rtl"]) .wpui .wpui-crumbs .wpui-icon { transform: scaleX(-1); }
+.wpui .wpui-infochip { min-height: 38px; padding: 4px 14px; font: inherit; font-size: 13px; color: var(--wpui-muted); background: var(--wpui-bg-subtle); border: 1px solid var(--wpui-border); border-radius: 9px; cursor: pointer; }
+.wpui .wpui-infochip b { color: var(--wpui-text); }
+.wpui .wpui-infochip:hover { border-color: var(--wpui-primary); }
+
+.wpui .wpui-launch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-block-end: var(--wpui-gap); padding: 24px 26px; color: #2b2500; background: var(--wpui-brand); border-radius: 14px; }
+.wpui .wpui-launch h3 { margin: 0; font-size: 19px; font-weight: 700; color: #141414; }
+.wpui .wpui-launch p { margin: 4px 0 14px; }
+.wpui .wpui-launch ol { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.wpui .wpui-launch li { display: flex; align-items: center; gap: 6px; margin: 0; }
+.wpui .wpui-launch li:not(.is-done) { font-weight: 700; color: #141414; text-decoration: underline; text-underline-offset: 5px; }
+.wpui .wpui-launch__btn, .wpui .wpui-launch__btn:hover { color: #fff; background: #141414; border-color: #141414; }
+.wpui .wpui-shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-block-end: var(--wpui-gap); }
+.wpui .wpui-shortcuts button { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 14px 18px; font: inherit; text-align: start; color: var(--wpui-text); background: var(--wpui-bg); border: 1px solid var(--wpui-border); border-radius: 12px; cursor: pointer; }
+.wpui .wpui-shortcuts button:hover { border-color: var(--wpui-primary); }
+.wpui .wpui-shortcuts button:focus-visible, .wpui .wpui-infochip:focus-visible { outline: none; box-shadow: var(--wpui-focus); }
+.wpui .wpui-shortcuts .wpui-icon { width: 21px; height: 21px; color: var(--wpui-primary); }
+.wpui .wpui-shortcuts strong, .wpui .wpui-shortcuts small { display: block; }
+.wpui .wpui-shortcuts small { font-size: 12.5px; color: var(--wpui-muted); }
+
+/* Hamburger drawer. The button, close button and scrim exist only on small screens. */
+.wpui .wpui-menubtn, .wpui .wpui-drawer__close, .wpui .wpui-scrim { display: none; }
+
+@media (max-width: 960px) {
+	.wpui[data-layout="rail"] .wpui-app { grid-template-columns: minmax(0, 1fr); }
+	.wpui[data-layout="rail"] .wpui-sidebar {
+		position: fixed; inset-block: 0; inset-inline-start: -320px; z-index: 100001; width: min(300px, 84vw); height: auto; align-self: stretch; overscroll-behavior: contain; visibility: hidden; transition: inset-inline-start .22s ease, visibility 0s .22s;
+	}
+	.wpui[data-layout="rail"].is-nav-open .wpui-sidebar { inset-inline-start: 0; visibility: visible; transition: inset-inline-start .22s ease; }
+	.wpui.is-nav-open .wpui-scrim { display: block; position: fixed; inset: 0; z-index: 100000; background: rgb(0 0 0 / .55); }
+	.wpui[data-layout="rail"] .wpui-brand { padding-inline-end: 46px; }
+	.wpui .wpui-drawer__close { display: grid; place-items: center; position: absolute; inset-block-start: 14px; inset-inline-end: 10px; width: 44px; height: 44px; padding: 0; color: #fff; background: none; border: 0; border-radius: 9px; cursor: pointer; }
+	.wpui .wpui-drawer__close:focus-visible { outline: 2px solid var(--rail-accent); }
+	.wpui .wpui-drawer__close .wpui-icon { width: 22px; height: 22px; }
+	.wpui .wpui-menubtn { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; color: #141414; background: var(--wpui-brand); border: 0; border-radius: 10px; cursor: pointer; }
+	.wpui .wpui-menubtn:focus-visible { outline: 2px solid var(--wpui-text); outline-offset: 2px; }
+	.wpui .wpui-menubtn .wpui-icon { width: 22px; height: 22px; }
+	.wpui[data-layout="rail"] .wpui-sidenav { flex-direction: column; padding: 0; overflow: hidden auto; background: none; border: 0; }
+	.wpui[data-layout="rail"] .wpui-sidenav__group { display: block; }
+	.wpui[data-layout="rail"] .wpui-sidenav__item { width: 100%; min-height: 46px; padding: 8px 12px; }
+	.wpui .wpui-rail__search input { min-height: 44px; font-size: 16px; }
+	.wpui[data-layout="rail"] .wpui-app__content { padding-inline: 16px; }
+	.wpui[data-layout="rail"] .wpui-appbar { position: sticky; top: var(--wp-admin--admin-bar--height, 46px); z-index: 20; flex-wrap: nowrap; min-height: 64px; margin-inline: -16px; padding: 10px 16px; }
+}
+@media (max-width: 640px) {
+	.wpui .wpui-shortcuts { grid-template-columns: minmax(0, 1fr); }
+	.wpui .wpui-crumbs span, .wpui .wpui-crumbs .wpui-icon, .wpui .wpui-infochip { display: none; }
+	.wpui .wpui-crumbs strong { font-size: 15px; }
+	.wpui[data-layout="rail"] .wpui-appbar__actions .wpui-btn--primary span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* WordPress stops fixing its admin bar here, so the plugin bar sticks to the very top. */
+@media (max-width: 600px) { .wpui[data-layout="rail"] .wpui-appbar { top: 0; } }

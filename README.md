@@ -2,7 +2,7 @@
 
 **Teach AI coding assistants how to build WordPress the right way.**
 
-> **About this fork:** `maziyarnikbakhsh/agent-skills-wordpress` tracks [WordPress/agent-skills](https://github.com/WordPress/agent-skills) and extends **[`wp-plugin-development`](skills/wp-plugin-development/SKILL.md)** with a modern, bilingual (English LTR + Persian RTL) admin UI kit (`assets/`, `examples/`, RTL checker). All install commands below point to this fork; replace the repository with `WordPress/agent-skills` to get upstream only.
+> **About this fork:** `maziyarnikbakhsh/agent-skills-wordpress` tracks [WordPress/agent-skills](https://github.com/WordPress/agent-skills) and extends **[`wp-plugin-development`](skills/wp-plugin-development/SKILL.md)** with guides for multilingual (WPML, Polylang) and WooCommerce plugins, security, privacy, testing and releases, and with a bilingual (English LTR + Persian RTL) admin UI kit (`assets/`, `examples/`, RTL checker). All install commands below point to this fork; replace the repository with `WordPress/agent-skills` to get upstream only.
 
 Agent Skills are portable bundles of instructions, checklists, and scripts that help AI assistants (Claude, Copilot, Codex, Cursor, etc.) understand WordPress development patterns, avoid common mistakes, and follow best practices.
 
@@ -26,7 +26,7 @@ Agent Skills solve this by giving AI assistants **expert-level WordPress knowled
 | **wp-project-triage** | Detects project type, tooling, and versions automatically |
 | **wp-block-development** | Gutenberg blocks: `block.json`, attributes, rendering, deprecations |
 | **wp-block-themes** | Block themes: `theme.json`, templates, patterns, style variations |
-| **wp-plugin-development** | Plugin architecture, hooks, settings API, security, and bilingual (LTR + RTL / English + Persian) admin UI kit (app shell, switches, multi-select, paginated tables, toasts, dark mode) |
+| **wp-plugin-development** | Plugin architecture, security, privacy, data, WPML and Polylang, WooCommerce (HPOS, block checkout, payment), testing and releases, and a bilingual (LTR + RTL / English + Persian) admin UI kit (app shell, switches, multi-select, paginated tables, toasts, dark mode) |
 | **wp-rest-api** | REST API routes/endpoints, schema, auth, and response shaping |
 | **wp-interactivity-api** | Frontend interactivity with `data-wp-*` directives and stores |
 | **wp-abilities-api** | Capability-based permissions and REST API authentication |

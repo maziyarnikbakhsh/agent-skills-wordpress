@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!-- Demo of the Smart Nik UI kit. Persian by default, demo.html?lang=en for English.
+     Persian text is in the markup, English in data-en / data-en-label. Demo only: in a plugin
+     every text comes from __() and WordPress sets lang and dir. -->
+<html lang="fa-IR" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Nik UI kit</title>
+<script>if (/lang=en/.test(location.search)) { document.documentElement.lang = 'en-US'; document.documentElement.dir = 'ltr'; }</script>
+<style>body { margin: 0; --wp-admin--admin-bar--height: 0px; }</style>
+<link rel="stylesheet" href="wpui.css">
+<link rel="stylesheet" href="wpui-brand.css">
+<link rel="stylesheet" href="wpui-rail.css">
+</head>
+<body>
+<div class="wrap wpui-wrap">
+<hr class="wp-header-end" hidden>
+<div class="wpui" data-scheme="light" data-layout="rail">
+	<div class="wpui-app">
+		<aside class="wpui-sidebar" id="wpui-rail">
+			<div class="wpui-brand">
+				<span class="wpui-brand__logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 12.5v-1M12 12.5V10M16 12.5v-4"/></svg></span>
+				<div class="wpui-brand__text">
+					<h1 class="wpui-brand__name"><bdi>Smart Plugin</bdi> <span class="wpui-badge wpui-badge--primary wpui-badge--plain wpui-version">v1.0.0</span></h1>
+					<p class="wpui-brand__by"><span data-en="Developer:">توسعه‌دهنده:</span> <a href="https://nik.marketing" target="_blank" rel="noopener">nik.marketing</a></p>
+				</div>
+			</div>
+			<button type="button" class="wpui-drawer__close" data-wpui-nav-close aria-label="بستن منو" data-en-label="Close menu"><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+			<div class="wpui-rail__search"><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" data-wpui-nav-search aria-label="جستجوی بخش‌ها" placeholder="جستجوی بخش‌ها" data-en-label="Search sections"></div>
+			<nav class="wpui-sidenav" data-wpui-tabs data-wpui-hash aria-label="بخش‌های افزونه" data-en-label="Plugin sections">
+				<button type="button" class="wpui-sidenav__item" id="nav-dashboard" aria-controls="dashboard"><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></svg><span class="wpui-sidenav__text"><span data-en="Dashboard">داشبورد</span><small data-en="Statistics and shortcuts">آمار و دسترسی سریع</small></span></button>
+				<div class="wpui-sidenav__group" role="presentation" data-en="Connections">اتصال‌ها</div>
+				<button type="button" class="wpui-sidenav__item" id="nav-modules" aria-controls="modules"><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><span class="wpui-sidenav__text"><span data-en="Integrations">یکپارچه‌سازی‌ها</span><small data-en="2 switched on">۲ بخش روشن</small></span></button>
+				<div class="wpui-sidenav__end" role="presentation" data-words="key token کلید توکن"><button type="button" class="wpui-sidenav__item" id="nav-settings" aria-controls="settings"><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg><span class="wpui-sidenav__text"><span data-en="Settings">تنظیمات</span><small data-en="Service, key and limits">سرویس، کلید و محدودیت‌ها</small></span></button></div>
+			</nav>
+			<p class="wpui-rail__none" data-wpui-nav-none role="status" hidden data-en="No section has this name.">بخشی با این نام نیست.</p>
+		</aside>
+		<div class="wpui-scrim"></div>
+
+		<div class="wpui-app__content">
+			<header class="wpui-appbar">
+				<button type="button" class="wpui-menubtn" data-wpui-nav-open aria-controls="wpui-rail" aria-expanded="false" aria-label="باز کردن منو" data-en-label="Open menu"><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+				<div class="wpui-crumbs"><span><bdi>Smart Plugin</bdi></span><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg><strong data-wpui-crumb></strong></div>
+				<div class="wpui-appbar__actions">
+					<button type="button" class="wpui-infochip" data-wpui-goto="settings:set-service"><span data-en="Credit:">اعتبار:</span> <b data-en="2,480">۲٬۴۸۰</b></button>
+					<button type="button" class="wpui-btn wpui-btn--primary" data-wpui-open="dlg"><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg><span data-en="Run a test">اجرای آزمایشی</span></button>
+					<button type="button" class="wpui-btn wpui-btn--icon" data-wpui-scheme-toggle aria-pressed="false" aria-label="حالت تاریک" data-en-label="Dark mode"><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+				</div>
+			</header>
+
+			<section class="wpui-tabpanel" id="dashboard" tabindex="-1">
+				<div class="wpui-page-head"><div class="wpui-page-head__text"><h2 data-en="Dashboard">داشبورد</h2><p data-en="Today’s work and connections">وضعیت امروز و اتصال‌ها</p></div></div>
+				<!-- Setup card: remove it when every step is done. -->
+				<section class="wpui-launch"><div><h3 data-en="One step left">یک قدم تا آماده شدن</h3><p data-en="Run a test to make sure everything is connected.">یک اجرای آزمایشی انجام دهید تا مطمئن شوید همه‌چیز وصل است.</p><ol>
+					<li class="is-done"><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg><span data-en="Service">سرویس</span><span class="wpui-sr-only" data-en="done">انجام شد</span></li>
+					<li><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg><span data-en="Test">آزمایش</span><span class="wpui-sr-only" data-en="not done">انجام نشده</span></li></ol></div>
+					<button type="button" class="wpui-btn wpui-launch__btn" data-wpui-open="dlg" data-en="Run a test">اجرای آزمایشی</button></section>
+				<nav class="wpui-shortcuts" aria-label="میان‌برها" data-en-label="Shortcuts">
+					<button type="button" data-wpui-goto="modules"><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><span><strong data-en="Integrations">یکپارچه‌سازی‌ها</strong><small data-en="2 switched on">۲ بخش روشن</small></span></button>
+					<button type="button" data-wpui-goto="settings:set-service"><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></svg><span><strong data-en="Service">سرویس</strong><small data-en="Connected">وصل است</small></span></button>
+					<button type="button" data-wpui-goto="settings:set-general"><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg><span><strong data-en="Limits">محدودیت‌ها</strong><small data-en="5 per hour">۵ بار در ساعت</small></span></button>
+				</nav>
+				<div class="wpui-cols">
+					<section class="wpui-card"><div class="wpui-card__head"><div><h3 data-en="Today’s route">مسیر امروز</h3><p data-en="From request to result">از درخواست تا نتیجه</p></div></div><div class="wpui-card__body"><ol class="wpui-route">
+						<li><span data-en="Requested">ثبت‌شده</span><strong data-en="356">۳۵۶</strong><small data-en="9 queued">۹ در صف</small></li>
+						<li><span data-en="Accepted">پذیرفته</span><strong data-en="340">۳۴۰</strong><small data-en="7 unclear">۷ نامشخص</small></li>
+						<li><span data-en="Sent">ارسال‌شده</span><strong data-en="335">۳۳۵</strong><small data-en="5 on the way">۵ در راه</small></li>
+						<li><span data-en="Finished">انجام‌شده</span><strong data-en="321">۳۲۱</strong><small class="is-bad" data-en="14 failed">۱۴ ناموفق</small></li></ol></div></section>
+					<section class="wpui-card wpui-figure"><div class="wpui-card__head"><div><h3 data-en="Credit">اعتبار</h3></div></div><div class="wpui-card__body"><div class="wpui-figure__value"><span data-en="2,480">۲٬۴۸۰</span> <small data-en="units">واحد</small></div><p data-en="Checked 5 minutes ago">آخرین استعلام: ۵ دقیقه پیش</p></div></section>
+				</div>
+				<div class="wpui-cols">
+					<section class="wpui-card"><div class="wpui-card__head"><div><h3 data-en="Last 14 days">۱۴ روز گذشته</h3></div></div><div class="wpui-card__body"><div class="wpui-legend"><span style="--c:var(--wpui-chart-ok)" data-en="Finished">انجام‌شده</span><span style="--c:var(--wpui-chart-bad)" data-en="Failed">ناموفق</span></div><div class="wpui-chart" id="chart"></div></div></section>
+					<section class="wpui-card"><div class="wpui-card__head"><div><h3 data-en="System health">سلامت سامانه</h3></div></div><div class="wpui-card__body"><ul class="wpui-rows">
+						<li><svg class="wpui-icon wpui-state" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg><div class="wpui-grow"><span data-en="The service is connected">سرویس وصل است</span><small data-en="5 minutes ago">۵ دقیقه پیش</small></div></li>
+						<li><svg class="wpui-icon wpui-state is-warn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3 20h18zM12 10v4M12 17h.01"/></svg><div class="wpui-grow"><span data-en="The queue is late">صف عقب افتاده است</span><small data-en="Check WP-Cron">WP-Cron را بررسی کنید</small></div></li>
+						<li><div class="wpui-grow wpui-meter"><span data-en="Store">فروشگاه</span><span><i style="width:100%"></i></span><b data-en="188">۱۸۸</b></div></li>
+						<li><div class="wpui-grow wpui-meter"><span data-en="Booking">نوبت‌دهی</span><span><i style="width:40%"></i></span><b data-en="74">۷۴</b></div></li></ul></div></section>
+				</div>
+			</section>
+
+			<section class="wpui-tabpanel" id="modules" tabindex="-1" hidden>
+				<div class="wpui-page-head"><div class="wpui-page-head__text"><h2 data-en="Integrations">یکپارچه‌سازی‌ها</h2></div></div>
+				<div class="wpui-source"><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><p data-en="These plugins use the default service.">این افزونه‌ها از سرویس پیش‌فرض استفاده می‌کنند.</p><button type="button" class="wpui-btn wpui-btn--sm" data-wpui-goto="settings:set-service" data-en="Change">تغییر</button></div>
+				<section class="wpui-card"><div class="wpui-card__body">
+					<div class="wpui-module"><span class="wpui-module__icon"><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2 11h10l2-8H7"/><circle cx="9.5" cy="19" r="1"/><circle cx="16.5" cy="19" r="1"/></svg></span><div class="wpui-module__text"><label for="m1"><strong data-en="Store">فروشگاه</strong></label><p data-en="Order events">رویدادهای سفارش</p></div><input type="checkbox" role="switch" class="wpui-switch" id="m1" checked></div>
+					<div class="wpui-module is-missing"><span class="wpui-module__icon"><svg class="wpui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></span><div class="wpui-module__text"><strong data-en="Booking">نوبت‌دهی</strong><p data-en="Appointment reminders">یادآوری نوبت</p></div><div class="wpui-row"><span class="wpui-badge" data-en="Not installed">نصب نیست</span></div></div>
+				</div></section>
+			</section>
+
+			<section class="wpui-tabpanel" id="settings" tabindex="-1" hidden>
+				<div class="wpui-page-head"><div class="wpui-page-head__text"><h2 data-en="Settings">تنظیمات</h2></div></div>
+				<div class="wpui-tabs" data-wpui-tabs aria-label="تنظیمات" data-en-label="Settings">
+					<button type="button" class="wpui-tab" aria-controls="set-service" data-en="Service">سرویس</button>
+					<button type="button" class="wpui-tab" aria-controls="set-general" data-en="Limits">محدودیت‌ها</button>
+				</div>
+				<div class="wpui-tabpanel" id="set-service">
+					<section class="wpui-card"><div class="wpui-card__head"><div><h3 data-en="Connected services">سرویس‌های وصل‌شده</h3></div></div><div class="wpui-card__body"><ul class="wpui-rows wpui-rows--wrap"><li><span class="wpui-mark" aria-hidden="true">SA</span><div class="wpui-grow"><strong><bdi>Service A</bdi></strong> <span class="wpui-badge wpui-badge--success" data-en="Default">پیش‌فرض</span><small><span data-en="Key:">کلید:</span> <bdi dir="ltr">••••4f2a</bdi></small></div><button type="button" class="wpui-btn wpui-btn--sm wpui-btn--ghost" data-en="Edit">ویرایش</button></li></ul></div></section>
+					<section class="wpui-card"><div class="wpui-card__head"><div><h3 data-en="Add a service">افزودن سرویس</h3></div></div><div class="wpui-card__body">
+						<div class="wpui-choices" role="radiogroup" aria-label="سرویس" data-en-label="Service"><span><input type="radio" name="svc" id="svc-a" checked><label for="svc-a"><span class="wpui-mark" aria-hidden="true">SA</span><bdi>Service A</bdi></label></span><span><input type="radio" name="svc" id="svc-b"><label for="svc-b"><span class="wpui-mark" aria-hidden="true">SB</span><bdi>Service B</bdi></label></span></div>
+						<div class="wpui-field"><label class="wpui-label" for="key" data-en="API key">کلید API</label><div class="wpui-secret"><input class="wpui-input wpui-ltr" dir="ltr" type="password" id="key" autocomplete="off" aria-describedby="key-err"><button type="button" class="wpui-btn wpui-btn--primary" data-en="Connect">اتصال</button></div><p class="wpui-error" id="key-err" role="alert"></p></div>
+					</div></section>
+				</div>
+				<form class="wpui-tabpanel" id="set-general" data-wpui-dirty hidden>
+					<section class="wpui-card"><div class="wpui-card__body"><div class="wpui-field wpui-field--row"><label class="wpui-label" for="lim" data-en="Attempts per hour">تعداد در ساعت</label><div class="wpui-control"><input class="wpui-input wpui-input--sm" type="number" min="0" id="lim" value="5"></div></div></div></section>
+					<div class="wpui-savebar" hidden><span class="wpui-savebar__text" data-en="Unsaved changes">تغییرات ذخیره نشده</span><button type="reset" class="wpui-btn wpui-btn--ghost" data-en="Discard">لغو</button><button type="submit" class="wpui-btn wpui-btn--primary" data-en="Save changes">ذخیره</button></div>
+				</form>
+			</section>
+		</div>
+	</div>
+	<dialog class="wpui-modal" id="dlg" aria-labelledby="dlg-t"><form method="dialog">
+		<div class="wpui-modal__head"><h2 id="dlg-t" data-en="Run a test">اجرای آزمایشی</h2></div>
+		<div class="wpui-modal__body"><p data-en="One request is sent with the default service.">یک درخواست با سرویس پیش‌فرض فرستاده می‌شود.</p></div>
+		<div class="wpui-modal__foot"><button type="button" class="wpui-btn wpui-btn--ghost" data-wpui-close data-en="Cancel">انصراف</button><button type="submit" class="wpui-btn wpui-btn--primary" data-en="Run">اجرا</button></div>
+	</form></dialog>
+</div>
+</div>
+<script>
+/* Demo only: English texts. */
+var EN = document.documentElement.lang === 'en-US';
+if (EN) {
+	document.querySelectorAll('[data-en]').forEach(function (e) { e.textContent = e.dataset.en; });
+	document.querySelectorAll('[data-en-label]').forEach(function (e) { e.setAttribute('aria-label', e.dataset.enLabel); if (e.placeholder) e.placeholder = e.dataset.enLabel; });
+}
+</script>
+<script src="wpui.js"></script>
+<script src="wpui-rail.js"></script>
+<script>
+var rows = [310, 325, 330, 280, 260, 350, 345, 360, 340, 330, 335, 370, 350, 321].map(function (ok, i) {
+	var d = new Date(2026, 11, 10 + i), f = function (o) { return new Intl.DateTimeFormat(EN ? 'en-US' : 'fa-IR-u-ca-persian', o).format(d); };
+	return { label: f({ day: 'numeric', month: 'long' }), short: f({ day: 'numeric' }), ok: ok, bad: [15, 0, 20, 12, 8, 14][i % 6] };
+});
+/* Draw when the dashboard is visible, so the width is known. */
+document.querySelector('.wpui').addEventListener('wpui:section', function (e) {
+	if (e.detail.id === 'dashboard') WPUI.barChart(document.getElementById('chart'), EN ? { rows: rows, name: 'Daily results', okLabel: 'Finished', badLabel: 'Failed', tableLabel: 'Show as a table', headLabel: 'Day' } : { rows: rows, name: 'نتیجهٔ روزانه', okLabel: 'انجام‌شده', badLabel: 'ناموفق', tableLabel: 'نمایش به‌صورت جدول', headLabel: 'روز' });
+});
+</script>
+</body>
+</html>
