@@ -1,0 +1,20 @@
+{
+  "name": "Build a WooCommerce plugin for a WPML site",
+  "skills": ["wp-plugin-development"],
+  "query": "Build a plugin that lets customers write a gift message at checkout. The shop runs WooCommerce with WPML in Persian and English.",
+  "expected_behavior": [
+    "Step 1: Ask at most seven questions with recommended answers, then show a short plan and wait",
+    "Step 2: Read the security, WooCommerce, WPML and privacy references",
+    "Step 3: Add the field to the block checkout and the shortcode checkout with one shared validation",
+    "Step 4: Save and read the message through the order object, not post meta",
+    "Step 5: Add wpml-config.xml for the texts the owner types and keep all WPML and Polylang calls in one class",
+    "Step 6: Add the message to the personal data exporter and eraser",
+    "Step 7: Report each check as pass, fail or not run"
+  ],
+  "success_criteria": [
+    "Works with HPOS and posts storage, or says what was not tested",
+    "The plugin has no fatal error without WPML",
+    "Output is escaped in the admin order screen and in emails",
+    "Does not claim to be tested with WPML when WPML was not available"
+  ]
+}

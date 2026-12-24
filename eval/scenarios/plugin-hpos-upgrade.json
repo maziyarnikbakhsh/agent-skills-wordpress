@@ -1,0 +1,17 @@
+{
+  "name": "Make an old WooCommerce plugin work with HPOS",
+  "skills": ["wp-plugin-development"],
+  "query": "This returns plugin reads and writes orders with get_post_meta and WP_Query. Make it compatible with HPOS.",
+  "expected_behavior": [
+    "Step 1: List slugs, options, meta keys, hooks and screens that must stay",
+    "Step 2: Report the findings before changing code",
+    "Step 3: Replace post functions with order methods and keep the meta keys",
+    "Step 4: Register meta boxes, list columns and bulk actions for both order storages",
+    "Step 5: Declare custom_order_tables compatibility last, after testing"
+  ],
+  "success_criteria": [
+    "No post function or wp_posts query is used for orders",
+    "Existing order data is still read",
+    "Compatibility is not declared when it was not tested"
+  ]
+}
