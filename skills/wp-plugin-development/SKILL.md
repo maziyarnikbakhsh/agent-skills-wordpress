@@ -1,6 +1,6 @@
 ---
 name: wp-plugin-development
-description: "Use when building, changing, upgrading or reviewing a WordPress plugin: architecture and hooks, activation/upgrade/uninstall, settings and admin UI (Smart Nik UI kit or neutral kit, RTL + LTR, light/dark), security (capabilities, nonces, validation, escaping, SQL, uploads, webhooks), data and cron, personal data, translation and Persian, multilingual sites with WPML or Polylang, WooCommerce extensions (HPOS, block and shortcode checkout, payment, shipping, emails, multi-currency), testing, SmartWP updates and release zips. Not for themes: use wordpress-custom-theme or wp-block-themes."
+description: "Use when building, changing, upgrading or reviewing a WordPress plugin: architecture and hooks, activation/upgrade/uninstall, settings and admin UI (Smart Nik UI kit or neutral kit, RTL + LTR, light/dark), security (capabilities, nonces, validation, escaping, SQL, uploads, webhooks), data and cron, personal data, translation and Persian, multilingual sites with WPML or Polylang, WooCommerce extensions (HPOS, block and shortcode checkout, payment, shipping, emails, multi-currency), testing, GitHub versioning, installable release zips and SmartWP updates. Not for themes: use wordpress-custom-theme or wp-block-themes."
 compatibility: "Targets WordPress 7.0+ (PHP 7.4.0+); new plugins default to WordPress 6.5+ and PHP 8.1+ as their lowest versions. Filesystem-based agent with bash + node. Some workflows require WP-CLI."
 ---
 
@@ -54,7 +54,7 @@ Any work on a plugin or must-use plugin. Not for theme design or theme templates
 | Admin design | step 4 |
 | Something is broken | `references/debugging.md` |
 | Before saying "done" | `references/testing.md` |
-| Zip, version, updates | `references/release.md` |
+| Version, GitHub, tag, installable zip, SmartWP upload | `references/release.md` |
 
 Related skills: `wp-rest-api`, `wp-block-development`, `wp-performance`, `wp-phpstan`, `wp-playground`, `wp-plugin-directory-guidelines`.
 
@@ -76,11 +76,12 @@ Related skills: `wp-rest-api`, `wp-block-development`, `wp-performance`, `wp-php
 7. No runtime Composer packages without prefixed namespaces, no assets from foreign servers.
 8. No secret in code, Git, logs, HTML or chat.
 9. Do not write an API of another service or plugin from memory: read its documentation or code.
-10. Live sites are read-only, unless the user approves the exact change.
+10. Every plugin belongs in a GitHub repository, and every release has a tag and an installable `<slug>-<version>.zip` built from it. If either is missing, say so and offer it.
+11. Live sites are read-only, unless the user approves the exact change.
 
 ## Verification
 
-Work through `references/testing.md` and report each check as **pass**, **fail** or **not run**. Never call a plugin ready while a required check failed or did not run; name what is missing instead. Compatibility with HPOS, the block checkout or WPML is claimed only after a test with it.
+Work through `references/testing.md` and report each check as **pass**, **fail** or **not run**. Never call a plugin ready while a required check failed or did not run; name what is missing instead. A release also needs the checked zip from `references/release.md`. Compatibility with HPOS, the block checkout or WPML is claimed only after a test with it.
 
 After a UI upgrade, `admin_ui_inventory.mjs --compare` also reports nothing missing without an explanation.
 
@@ -96,4 +97,4 @@ More: `references/debugging.md`.
 
 ## Escalation
 
-Ask the user before: deleting or migrating data, changing public names, raising minimum versions, replacing an existing updater, sending data to a new service, installing tools, pushing or releasing. For canonical detail, see the Plugin Handbook, WooCommerce's developer documentation and WPML's documentation.
+Ask the user before: deleting or migrating data, changing public names, raising minimum versions, replacing an existing updater, sending data to a new service, installing tools, creating a repository, pushing or releasing. For canonical detail, see the Plugin Handbook, WooCommerce's developer documentation and WPML's documentation.
